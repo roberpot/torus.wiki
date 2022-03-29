@@ -4,4 +4,4 @@
 
 # Categories:
 * [Network](https://github.com/roberpot/torus/wiki/Network)
-* Parser
+* [Torus Scripting Language](https://github.com/roberpot/torus/wiki/tsl)
