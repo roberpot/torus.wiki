@@ -1,0 +1,62 @@
+> WARNING! This section is in develoment.
+
+# Introduction
+
+Torus has a DSL (domain specific language) called Torus Scripting Language (TSL). This language is based on Sphere Scripting Language. TSL is an imperative, 
+
+# Data Types
+
+TSP has following data types:
+* INTEGER: this type is a signed 64 bits integer.
+* STRING: this type is a NULL terminated string.
+* VECTOR: this type is a sequence of data (of any type).
+
+# Operators
+
+Left Operand | Operator | Righ Operator | Result | Example
+--- | :---: | --- | --- | ---
+*STRING* | + | *STRING* | Append the second STRING to the first one. | "a" + "b" = "ab"
+*STRING* | + | *INTEGER* | Transform the INTEGER into a STRING and append it to the STRING. | "a" + 2 = "a2" |
+*STRING* | + | *VECTOR* | Prepend the STRING into the VECTOR. | "a" + [1, "b"] = ["a", 1, "b"] |
+*INTEGER* | + | *STRING* | The INTEGER gets transformed into a STRING and is prepended to the STRING. | 2 + "a" = "2a" |
+*INTEGER* | + | *INTEGER* | Both INTEGER are sum and the result is returned. | 1 + 2 = 3 |
+*INTEGER* | + | *VECTOR* | Prepend the INTEGER to the VECTOR. | 1 + [2, "a"] = [1, 2, "a"] |
+*VECTOR* | + | *STRING* | Append the STRING to the VECTOR. | [1, "a"] + "b" = [1, "a", "b"] |
+*VECTOR* | + | *INTEGER* | Append the INTEGER to the VECTOR. | [1, "a"] + 2 = [1, "a", 2] |
+*VECTOR* | + | *VECTOR* | Append the second VECTOR at the end of the first one. | [1, "a"] + [2, "b"] = [1, "a", 2, "b"] |
+*STRING* | - | *STRING* | Remove the characters of the second STRING from the first one. | "babaca" - "bc" = "aaa" |
+*STRING* | - | *INTEGER* | Removes the last N characters from the STRING. | "abcd" - 2 = "ab" |
+*STRING* | - | *VECTOR* | INVALID | N/A |
+*INTEGER* | - | *STRING* | Removes the first N characters from the STRING. | 1 - "abcd" = "bcd" |
+*INTEGER* | - | *INTEGER* | Normal INTEGER substraction. | 3 - 2 = 1 |
+*INTEGER* | - | *VECTOR* | Removes the first N entries of the VECTOR. | 2 - ["a", "b", "c", "d"] = ["c", "d"] |
+*VECTOR* | - | *STRING* | INVALID | N/A |
+*VECTOR* | - | *INTEGER* | Removes the last N entries from the VECTOR. | ["a", "b", "c", "d"] - 2 = ["a", "b"] |
+*VECTOR* | - | *VECTOR* | Remove the entries of the second VECTOR from the first one. | ["a", "b", "c", "d"] - ["a", "b"] = ["c", "d"] |
+*STRING* | * | *STRING* | INVALID | N/A |
+*STRING* | * | *INTEGER* | Repeats the string N times. | "abc" * 3 = "abcabcabc" |
+*STRING* | * | *VECTOR* | INVALID | N/A |
+*INTEGER* | * | *STRING* | Repeats the string N times. | 3 * "abc" = "abcabcabc" |
+*INTEGER* | * | *INTEGER* | Normal INTEGER multiplication. | 2 * 3 = 6 |
+*INTEGER* | * | *VECTOR* | Repeats the VECTOR N times. | 2 * ["a", "b"] = ["a", "b", "a", "b"] |
+*VECTOR* | * | *STRING* | INVALID | N/A |
+*VECTOR* | * | *INTEGER* | Repeats the VECTOR N times. | ["a", "b"] * 2 = ["a", "b", "a", "b"] |
+*VECTOR* | * | *VECTOR* | INVALID | N/A |
+*STRING* | / | *STRING* | Split the string using the second one as separator. | "Hello world" / " " = ["Hello", "world"] |
+*STRING* | / | *INTEGER* | Split the string into N segments. | "abcd" / 2 = ["ab", "cd"] |
+*STRING* | / | *VECTOR* | INVALID | N/A |
+*INTEGER* | / | *STRING* | INVALID | N/A |
+*INTEGER* | / | *INTEGER* | Normal INTEGER division. | 4 / 2 = 2 |
+*INTEGER* | / | *VECTOR* | INVALID | N/A |
+*VECTOR* | / | *STRING* | INVALID | N/A |
+*VECTOR* | / | *INTEGER* | INVALID | N/A |
+*VECTOR* | / | *VECTOR* | INVALID | N/A |
+*STRING* | % | *STRING* | | |
+*STRING* | % | *INTEGER* | | |
+*STRING* | % | *VECTOR* | | |
+*INTEGER* | % | *STRING* | | |
+*INTEGER* | % | *INTEGER* | | |
+*INTEGER* | % | *VECTOR* | | |
+*VECTOR* | % | *STRING* | | |
+*VECTOR* | % | *INTEGER* | | |
+*VECTOR* | % | *VECTOR* | | |
