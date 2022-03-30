@@ -132,11 +132,8 @@ The constructor must be called within the declaration, it must pass to PacketOut
 
 To send a packet there are a few requirements, but following the next rule will make it easy: All packets being send must be send from PacketOut::send() since this method is writing the packet's length when required.
 There will be mostly two situations from which packets are sent:
-* From another Packet, like the PacketPing, which generates the response within the request:
-
-
-
-* From the [Client](https://github.com/roberpot/torus/wiki/Network#client) class, which already has a send() method:
+* From another Packet, like the PacketPing, which generates the response within the request [see here](https://github.com/roberpot/torus/wiki/Network#packetinsend)
+* From the [Client](https://github.com/roberpot/torus/wiki/Network#client) class, which already has a send() method [see here](https://github.com/roberpot/torus/wiki/Network#clientsend)
 
 In both cases the PacketOut::send(Socket *s) method is called, doing internally all the code related.
 
