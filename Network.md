@@ -130,6 +130,7 @@ For Packets with dynamic length:
 For PackeOut there are not forced virtuals, the set_data() should be used for coherence when the packet has any data, but it's parameters can vary.
 The constructor must be called within the declaration, it must pass to PacketOut this Packet's ID.
 
+### Usage
 To send a packet there are a few requirements, but following the next rule will make it easy: All packets being send must be send from PacketOut::send() since this method is writing the packet's length when required.
 There will be mostly two situations from which packets are sent:
 * From another Packet, like the PacketPing, which generates the response within the request [see here](https://github.com/roberpot/torus/wiki/Network#packetinsend)
