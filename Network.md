@@ -56,6 +56,7 @@ The true inside the PacketIn constructor means that this packet has a dynamic le
 
 ### Definition
 This is an example for a packet with a fixed length.
+
     namespace Packets {
     namespace In {
 
@@ -75,10 +76,9 @@ This is an example for a packet with a fixed length.
     }
 
 This is an example for a packet with dynamic length:
-    namespace Packets
-    {
-    namespace In
-    {
+
+    namespace Packets {
+    namespace In {
 
     const uword_t Packet_0x03::length() {
         return _current_buffer_length;
