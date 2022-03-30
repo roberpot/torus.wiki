@@ -20,7 +20,7 @@
 ## Client
 
 ## Packet
-This class provides an interface for both PacketIn and PacketOut with basic data such as the buffer.  
+This class provides an interface for both [PacketIn](https://github.com/roberpot/torus/wiki/Network#packetin) and [PacketOut ](https://github.com/roberpot/torus/wiki/Network#packetout)with basic data such as the buffer.  
 There's also a PacketFactory which is used in the Receive process to create the corresponding PacketIn, based on the buffer's first byte (ID).  
 All Packets (In and Out) must be defined in packetlist.h, inside their related namespace and provide a "using" alias, example:  
 
