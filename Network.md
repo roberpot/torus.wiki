@@ -94,7 +94,7 @@ This is an example for a packet with dynamic length:
     }
     }
 
-The only difference between both's definitions is that the one with dynamic length must return "_current_buffer_length" in the lengt().
+The only difference between both's definitions is that the one with dynamic length must return "_current_buffer_length" in the length().
 
 ### PacketFactory
 For each chunk of data received, the first byte is read to identify which packet the data (may) belong to, example:
@@ -110,5 +110,44 @@ For each chunk of data received, the first byte is read to identify which packet
     } 
 
 ## PacketOut
+### Declaration
+For Packets with fixed length:
+
+    class Packet_0x8c : public PacketOut {
+    public:
+        void set_data(Socket* s, word_t server_index);
+        Packet_0x8c() : PacketOut(0x8c) {};
+    };
+
+For Packets with dynamic length:
+
+    class Packet_0xa8 : public PacketOut {
+    public:
+        void set_data(Socket *s);
+        Packet_0xa8() : PacketOut(0xa8, true) {};
+    };
+
+For PackeOut there are not forced virtuals, the set_data() should be used for coherence when the packet has any data, but it's parameters can vary.
+The constructor must be called within the declaration, it must pass to PacketOut this Packet's ID.
+
+To send a packet there are a few requirements, but following the next rule will make it easy: All packets being send must be send from PacketOut::send() since this method is writing the packet's length when required.
+There will be mostly two situations from which packets are sent:
+* From another Packet, like the PacketPing, which generates the response within the request:
+
+    void Packet_0x73::process(Socket* s) {
+        ADDTOCALLSTACK();
+        PingResponse* response = new PingResponse();
+        response->set_data(1);
+        response->send(s);
+    }
+* From the [Client](https://github.com/roberpot/torus/wiki/Network#client) class, which already has a send() method:
+
+    MovementAccept* packet_movement_accept = new MovementAccept();
+    packet_movement_accept->set_data(seq, fast_walk_key);
+    send(packet_movement_accept);
+
+In both cases the PacketOut::send(Socket *s) method is called, doing internally all the code related.
+
+In any case, a Packet should never be sent directly from the [Socket](https://github.com/roberpot/torus/wiki/Network#socket) class
 
 ## Multithreading
