@@ -21,7 +21,6 @@
 
 ## Packet
 This class provides an interface for both [PacketIn](https://github.com/roberpot/torus/wiki/Network#packetin) and [PacketOut ](https://github.com/roberpot/torus/wiki/Network#packetout)with basic data such as the buffer.  
-There's also a PacketFactory which is used in the Receive process to create the corresponding PacketIn, based on the buffer's first byte (ID).  
 All Packets (In and Out) must be defined in packetlist.h, inside their related namespace and provide a "using" alias, example:  
 
     class Packet_0x00 : public PacketIn {  
@@ -32,6 +31,19 @@ All Packets (In and Out) must be defined in packetlist.h, inside their related n
     using CreateCharacter = Packet_0x00;
 
 ## PacketIn
+This class is an interface for each PacketIn specific class, but also provides some functionality like the parsing the data from the os recv() in the Receive method, which is delegated to do some additional work like split the received data when more than one packet is received at once, process seeds, create the specific Packet with the PacketFactory...
+### PacketFactory
+For each chunk of data received, the first byte is read to identify which packet the data (may) belong to, example:
+
+    PacketIn* packet_factory(udword_t id) {
+        ADDTOCALLSTACK();
+        PacketIn * p = nullptr;
+        switch (t_ubyte(id)) {
+            case 0x00:
+                p = new CreateCharacter();
+                break;
+        return p
+    } 
 
 ## PacketOut
 
