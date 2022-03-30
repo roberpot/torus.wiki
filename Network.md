@@ -31,7 +31,71 @@ All Packets (In and Out) must be defined in packetlist.h, inside their related n
     using CreateCharacter = Packet_0x00;
 
 ## PacketIn
-This class is an interface for each PacketIn specific class, but also provides some functionality like the parsing the data from the os recv() in the Receive method, which is delegated to do some additional work like split the received data when more than one packet is received at once, process seeds, create the specific Packet with the PacketFactory...
+This class is an interface for each PacketIn specific class, but also provides some functionality like the parsing the data from the os recv() in the Receive method, which is delegated to do some additional work like split the received data when more than one packet is received at once, process seeds, create the specific Packet with the [PacketFactory](https://github.com/roberpot/torus/wiki/Network#packetfactory)...
+
+### Declaration
+
+    class Packet_0x00 : public PacketIn {
+    public:
+        virtual const uword_t length() override;
+        virtual void process(Socket* s) override;
+    };
+The length method must return the number of bytes this packet has*.
+The process method is the one processing the buffer's data and forcing the [Client](https://github.com/roberpot/torus/wiki/Network#client) attached to do the action required by this packet.
+*Some packets as the 0xBF doesn't have a fixed number of bytes, in this case the return for that packet's length is different, also this packet would need an additional line in it's declaration for the constructor, example:
+
+    class Packet_0x03 : public PacketIn {
+    public:
+        virtual const uword_t length() override;
+        virtual void process(Socket* s) override;
+        Packet_0x03() : PacketIn(true) {}
+    };
+The true inside the PacketIn constructor means that this packet has a dynamic length, and for the length, the definition can be seen bellow.
+
+### Definition
+This is an example for a packet with a fixed length.
+    namespace Packets {
+    namespace In {
+
+    const uword_t Packet_0x02::length() {
+        return 7;
+    }
+
+    void Packet_0x02::process(Socket* s) {
+        ADDTOCALLSTACK();
+        t_byte dir = read_byte();
+        t_ubyte sequence = read_ubyte();
+        udword_t fast_walk_key = read_udword();
+        s->get_client()->event_walk(dir, sequence, fast_walk_key);
+    }
+
+    }
+    }
+
+This is an example for a packet with dynamic length:
+    namespace Packets
+    {
+    namespace In
+    {
+
+    const uword_t Packet_0x03::length() {
+        return _current_buffer_length;
+    }
+
+    void Packet_0x03::process(Socket* s) {
+        ADDTOCALLSTACK();
+        TalkMode talk_mode = TalkMode(read_byte());
+        uword_t color = read_uword();
+        Font font = Font(read_word());
+        std::string text = read_string(get_remaining_length());
+        s->get_client()->event_talk_ascii(talk_mode, color, font, text);
+    }
+
+    }
+    }
+
+The only difference between both's definitions is that the one with dynamic length must return "_current_buffer_length" in the lengt().
+
 ### PacketFactory
 For each chunk of data received, the first byte is read to identify which packet the data (may) belong to, example:
 
