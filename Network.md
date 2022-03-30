@@ -18,6 +18,8 @@
 * An object of this class is generated for each connection, this class servers as wrapper for OS specific handlers, aswell as receive from it's attached Client the PacketOuts to send and give the data received to PacketIn for later process.
 
 ## Client
+This class acts as an intermediate between the client and the server, while receiving prepared events (from PacketIn_*), processing any requests from the client and preparing the PacketOuts to send.
+The main features of this middlepoint is that it has a pointer to the [Socket](https://github.com/roberpot/torus/wiki/Network#socket) and another one to the [Account]() attached (which also provides a pointer to the [Char]() that is currently in the world), providing an easy way to move the information.
 
 ## Packet
 This class provides an interface for both [PacketIn](https://github.com/roberpot/torus/wiki/Network#packetin) and [PacketOut ](https://github.com/roberpot/torus/wiki/Network#packetout)with basic data such as the buffer.  
