@@ -15,7 +15,7 @@
 
 # Technical explanations
 ## Socket
-* An object of this class is generated for each connection, this class servers as wrapper for OS specific handlers, aswell as receive from it's attached Client the PacketOuts to send and give the data received to PacketIn for later process.
+An object of this class is generated for each connection, this class servers as wrapper for OS specific handlers, aswell as storefrom it's attached [Client](https://github.com/roberpot/torus/wiki/Network#client) the [PacketOut](https://github.com/roberpot/torus/wiki/Network#packetout) for asynchronous sending and give the data received to [PacketIn](https://github.com/roberpot/torus/wiki/Network#packetin) for later process.
 
 ## Client
 This class acts as an intermediate between the client and the server, while receiving prepared events (from PacketIn_*), processing any requests from the client and preparing the PacketOuts to send.
