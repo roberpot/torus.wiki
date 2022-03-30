@@ -134,20 +134,27 @@ To send a packet there are a few requirements, but following the next rule will 
 There will be mostly two situations from which packets are sent:
 * From another Packet, like the PacketPing, which generates the response within the request:
 
+
+
+* From the [Client](https://github.com/roberpot/torus/wiki/Network#client) class, which already has a send() method:
+
+In both cases the PacketOut::send(Socket *s) method is called, doing internally all the code related.
+
+In any case, a Packet should never be sent directly from the [Socket](https://github.com/roberpot/torus/wiki/Network#socket) class
+
+#### PacketIn::send
+
     void Packet_0x73::process(Socket* s) {
         ADDTOCALLSTACK();
         PingResponse* response = new PingResponse();
         response->set_data(1);
         response->send(s);
     }
-* From the [Client](https://github.com/roberpot/torus/wiki/Network#client) class, which already has a send() method:
+
+#### Client::send
 
     MovementAccept* packet_movement_accept = new MovementAccept();
     packet_movement_accept->set_data(seq, fast_walk_key);
     send(packet_movement_accept);
-
-In both cases the PacketOut::send(Socket *s) method is called, doing internally all the code related.
-
-In any case, a Packet should never be sent directly from the [Socket](https://github.com/roberpot/torus/wiki/Network#socket) class
 
 ## Multithreading
