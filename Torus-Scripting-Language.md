@@ -170,6 +170,42 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 8 | -> | *VECTOR* | >= | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | >= | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | >= | *VECTOR* | INVALID | N/A |
+9 | -> | *STRING* | == | *STRING* | Returns 1 if A is lexicographically equal to B. | "abc" == "abc" = 1 |
+9 | -> | *STRING* | == | *INTEGER* | Returns 1 if A is lexicographically equal to B transformed to string. | "1" == 1 = 1 |
+9 | -> | *STRING* | == | *VECTOR* | INVALID | N/A |
+9 | -> | *INTEGER* | == | *STRING* | Returns 1 if A transformed to string is lexicographically equal to B. | 1 == "1" = 1 |
+9 | -> | *INTEGER* | == | *INTEGER* | Returns 1 if A is equal to B. | 1 == 1 = 1 |
+9 | -> | *INTEGER* | == | *VECTOR* | INVALID | N/A |
+9 | -> | *VECTOR* | == | *STRING* | INVALID | N/A |
+9 | -> | *VECTOR* | == | *INTEGER* | INVALID | N/A |
+9 | -> | *VECTOR* | == | *VECTOR* | Returns 1 if vector has the same length and elements are equal using "==" operator. | ["a", "b", "c"] == ["a", "b", "c"] = 1 |
+9 | -> | *STRING* | != | *STRING* | Returns 1 if A is lexicographically not equal to B. | "abc" != "abc" = 0 |
+9 | -> | *STRING* | != | *INTEGER* | Returns 1 if A is lexicographically not equal to B transformed to string. | "1" != 1 = 0 |
+9 | -> | *STRING* | != | *VECTOR* | INVALID | N/A |
+9 | -> | *INTEGER* | != | *STRING* | Returns 1 if A transformed to string is lexicographically not equal to B. | 1 != "1" = 0 |
+9 | -> | *INTEGER* | != | *INTEGER* | Returns 1 if A is not equal to B. | 1 != 1 = 0 |
+9 | -> | *INTEGER* | != | *VECTOR* | INVALID | N/A |
+9 | -> | *VECTOR* | != | *STRING* | INVALID | N/A |
+9 | -> | *VECTOR* | != | *INTEGER* | INVALID | N/A |
+9 | -> | *VECTOR* | != | Returns 1 if vector has not the same length or at least one element is not equal using "==" operator. | ["a", "b", "c"] != ["a", "b", "c"] = 0 |
+9 | -> | *STRING* | === | *STRING* | Returns 1 if A is lexicographically equal to B. | "abc" === "abc" = 1 |
+9 | -> | *STRING* | === | *INTEGER* | Always 0. | "abc" === 1 = 0 |
+9 | -> | *STRING* | === | *VECTOR* | Always 0. | "abc" === ["a", "b", "c"] = 0 |
+9 | -> | *INTEGER* | === | *STRING* | Always 0. | 1 === "abc" = 0 |
+9 | -> | *INTEGER* | === | *INTEGER* | Returns 1 if A is equal to B. | 1 === 1 = 1 |
+9 | -> | *INTEGER* | === | *VECTOR* | Always 0. | 1 === ["a", "b", "c"] = 0 |
+9 | -> | *VECTOR* | === | *STRING* | Always 0. | ["a", "b", "c"] === "abc" = 0 |
+9 | -> | *VECTOR* | === | *INTEGER* | Always 0. | ["a", "b", "c"] === 1 = 0 |
+9 | -> | *VECTOR* | === | *VECTOR* | Returns 1 if vector has the same length and elements are equal using "==" operator. | ["a", "b", "c"] === ["a", "b", "c"] = 1 |
+9 | -> | *STRING* | !== | *STRING* | Returns 1 if A is lexicographically not equal to B. | "abc" !== "abc" = 0 |
+9 | -> | *STRING* | !== | *INTEGER* | Always 1. | "abc" !== 1 = 1 |
+9 | -> | *STRING* | !== | *VECTOR* | Always 1. | "abc" !== ["a", "b", "c"] = 1 |
+9 | -> | *INTEGER* | !== | *STRING* | Always 1. | 1 !== "abc" = 1 |
+9 | -> | *INTEGER* | !== | *INTEGER* | Returns 1 if A is not equal to B. | 1 !== 1 = 0 |
+9 | -> | *INTEGER* | !== | *VECTOR* | Always 1. | 1 !== ["a", "b", "c"] = 1 |
+9 | -> | *VECTOR* | !== | *STRING* | Always 1. | ["a", "b", "c"] !== "abc" = 1 |
+9 | -> | *VECTOR* | !== | *INTEGER* | Always 1. | ["a", "b", "c"] !== 1 = 1 |
+9 | -> | *VECTOR* | !== | *VECTOR* | Returns 1 if vector has not the same length or at least one element is not equal using "==" operator. | ["a", "b", "c"] !== ["a", "b", "c"] = 0 |
 
 Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
@@ -182,48 +218,3 @@ Precedence | Associativity | Operand A | Operator | Operand B | Result | Example
  | -> | *VECTOR* |  | *STRING* | INVALID | N/A |
  | -> | *VECTOR* |  | *INTEGER* | INVALID | N/A |
  | -> | *VECTOR* |  | *VECTOR* | INVALID | N/A |
-
-
-
-
-
-
-Left Operand | Operator | Right Operator | Result | Example
---- | :---: | --- | --- | ---
-*STRING* | == | *STRING* | INVALID | N/A |
-*STRING* | == | *INTEGER* | INVALID | N/A |
-*STRING* | == | *VECTOR* | INVALID | N/A |
-*INTEGER* | == | *STRING* | INVALID | N/A |
-*INTEGER* | == | *INTEGER* | INVALID | N/A |
-*INTEGER* | == | *VECTOR* | INVALID | N/A |
-*VECTOR* | == | *STRING* | INVALID | N/A |
-*VECTOR* | == | *INTEGER* | INVALID | N/A |
-*VECTOR* | == | *VECTOR* | INVALID | N/A |
-*STRING* | != | *STRING* | INVALID | N/A |
-*STRING* | != | *INTEGER* | INVALID | N/A |
-*STRING* | != | *VECTOR* | INVALID | N/A |
-*INTEGER* | != | *STRING* | INVALID | N/A |
-*INTEGER* | != | *INTEGER* | INVALID | N/A |
-*INTEGER* | != | *VECTOR* | INVALID | N/A |
-*VECTOR* | != | *STRING* | INVALID | N/A |
-*VECTOR* | != | *INTEGER* | INVALID | N/A |
-*VECTOR* | != | *VECTOR* | INVALID | N/A |
-*STRING* | === | *STRING* | INVALID | N/A |
-*STRING* | === | *INTEGER* | INVALID | N/A |
-*STRING* | === | *VECTOR* | INVALID | N/A |
-*INTEGER* | === | *STRING* | INVALID | N/A |
-*INTEGER* | === | *INTEGER* | INVALID | N/A |
-*INTEGER* | === | *VECTOR* | INVALID | N/A |
-*VECTOR* | === | *STRING* | INVALID | N/A |
-*VECTOR* | === | *INTEGER* | INVALID | N/A |
-*VECTOR* | === | *VECTOR* | INVALID | N/A |
-*STRING* | !== | *STRING* | INVALID | N/A |
-*STRING* | !== | *INTEGER* | INVALID | N/A |
-*STRING* | !== | *VECTOR* | INVALID | N/A |
-*INTEGER* | !== | *STRING* | INVALID | N/A |
-*INTEGER* | !== | *INTEGER* | INVALID | N/A |
-*INTEGER* | !== | *VECTOR* | INVALID | N/A |
-*VECTOR* | !== | *STRING* | INVALID | N/A |
-*VECTOR* | !== | *INTEGER* | INVALID | N/A |
-*VECTOR* | !== | *VECTOR* | INVALID | N/A |
-
