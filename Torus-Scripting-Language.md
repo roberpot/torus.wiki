@@ -71,25 +71,52 @@ Precedence | Associativity | Operand A | Operator | Operand B | Result | Example
 4 | <- | | ! | *STRING* | INVALID | N/A |
 4 | <- | | ! | *INTEGER* | 0 if integer is not equal to 0, 1 if is equal to 0. | !4 = 0 |
 4 | <- | | ! | *VECTOR* | INVALID | N/A |
+5 | -> | *STRING* | * | *STRING* | INVALID | N/A |
+5 | -> | *STRING* | * | *INTEGER* | Repeats the string N times. | "abc" * 3 = "abcabcabc" |
+5 | -> | *STRING* | * | *VECTOR* | INVALID | N/A |
+5 | -> | *INTEGER* | * | *STRING* | Repeats the string N times. | 3 * "abc" = "abcabcabc" |
+5 | -> | *INTEGER* | * | *INTEGER* | Normal INTEGER multiplication. | 2 * 3 = 6 |
+5 | -> | *INTEGER* | * | *VECTOR* | Repeats the VECTOR N times. | 2 * ["a", "b"] = ["a", "b", "a", "b"] |
+5 | -> | *VECTOR* | * | *STRING* | INVALID | N/A |
+5 | -> | *VECTOR* | * | *INTEGER* | Repeats the VECTOR N times. | ["a", "b"] * 2 = ["a", "b", "a", "b"] |
+5 | -> | *VECTOR* | * | *VECTOR* | INVALID | N/A |
+5 | -> | *STRING* | / | *STRING* | Split the string using the second one as separator. | "Hello world" / " " = ["Hello", "world"] |
+5 | -> | *STRING* | / | *INTEGER* | Split the string into N segments. | "abcd" / 2 = ["ab", "cd"] |
+5 | -> | *STRING* | / | *VECTOR* | INVALID | N/A |
+5 | -> | *INTEGER* | / | *STRING* | INVALID | N/A |
+5 | -> | *INTEGER* | / | *INTEGER* | Normal INTEGER division. | 4 / 2 = 2 |
+5 | -> | *INTEGER* | / | *VECTOR* | INVALID | N/A |
+5 | -> | *VECTOR* | / | *STRING* | INVALID | N/A |
+5 | -> | *VECTOR* | / | *INTEGER* | INVALID | N/A |
+5 | -> | *VECTOR* | / | *VECTOR* | INVALID | N/A |
+5 | -> | *STRING* | % | *STRING* | INVALID | N/A |
+5 | -> | *STRING* | % | *INTEGER* | Returns the N last elements of the string. | "abcd" % 2 = "cd" |
+5 | -> | *STRING* | % | *VECTOR* | INVALID | N/A |
+5 | -> | *INTEGER* | % | *STRING* | Returns the N first elements of the string. | "abcd" % 2 = "ab" |
+5 | -> | *INTEGER* | % | *INTEGER* | Normal integer MODULUS. | 5 % 2 = 1 |
+5 | -> | *INTEGER* | % | *VECTOR* | Returns the N first elements of the vector. | 2 % ["a", "b", "c"] = ["a", "b"] |
+5 | -> | *VECTOR* | % | *STRING* | INVALID | N/A |
+5 | -> | *VECTOR* | % | *INTEGER* | Returns the N last elements of the vector. | ["a", "b", "c"] % 2 = ["b", "c"] |
+5 | -> | *VECTOR* | % | *VECTOR* | INVALID | N/A |
 
 
- | -> | *INTEGER* |  | | INVALID | N/A |
- | -> | *VECTOR* |  | | INVALID | N/A |
- | -> | *STRING* |  | | INVALID | N/A |
- | -> | *INTEGER* |  | | INVALID | N/A |
- | -> | *VECTOR* |  | | INVALID | N/A |
- | -> | *STRING* |  | | INVALID | N/A |
- | -> | *INTEGER* |  | | INVALID | N/A |
- | -> | *VECTOR* |  | | INVALID | N/A |
- | -> | *STRING* |  | | INVALID | N/A |
- | -> | *INTEGER* |  | | INVALID | N/A |
- | -> | *VECTOR* |  | | INVALID | N/A |
- | -> | *STRING* |  | | INVALID | N/A |
- | -> | *INTEGER* |  | | INVALID | N/A |
- | -> | *VECTOR* |  | | INVALID | N/A |
- | -> | *STRING* |  | | INVALID | N/A |
- | -> | *INTEGER* |  | | INVALID | N/A |
- | -> | *VECTOR* |  | | INVALID | N/A |
+
+
+Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
+--- | :---: | --- | :---: | --- | --- | --- |
+5 | -> | *STRING* |  | *STRING* | INVALID | N/A |
+5 | -> | *STRING* |  | *INTEGER* | INVALID | N/A |
+5 | -> | *STRING* |  | *VECTOR* | INVALID | N/A |
+5 | -> | *INTEGER* |  | *STRING* | INVALID | N/A |
+5 | -> | *INTEGER* |  | *INTEGER* | INVALID | N/A |
+5 | -> | *INTEGER* |  | *VECTOR* | INVALID | N/A |
+5 | -> | *VECTOR* |  | *STRING* | INVALID | N/A |
+5 | -> | *VECTOR* |  | *INTEGER* | INVALID | N/A |
+5 | -> | *VECTOR* |  | *VECTOR* | INVALID | N/A |
+
+
+
+
 
 
 Left Operand | Operator | Righ Operator | Result | Example
@@ -112,33 +139,7 @@ Left Operand | Operator | Righ Operator | Result | Example
 *VECTOR* | - | *STRING* | INVALID | N/A |
 *VECTOR* | - | *INTEGER* | Removes the last N entries from the VECTOR. | ["a", "b", "c", "d"] - 2 = ["a", "b"] |
 *VECTOR* | - | *VECTOR* | Remove the entries of the second VECTOR from the first one. | ["a", "b", "c", "d"] - ["a", "b"] = ["c", "d"] |
-*STRING* | * | *STRING* | INVALID | N/A |
-*STRING* | * | *INTEGER* | Repeats the string N times. | "abc" * 3 = "abcabcabc" |
-*STRING* | * | *VECTOR* | INVALID | N/A |
-*INTEGER* | * | *STRING* | Repeats the string N times. | 3 * "abc" = "abcabcabc" |
-*INTEGER* | * | *INTEGER* | Normal INTEGER multiplication. | 2 * 3 = 6 |
-*INTEGER* | * | *VECTOR* | Repeats the VECTOR N times. | 2 * ["a", "b"] = ["a", "b", "a", "b"] |
-*VECTOR* | * | *STRING* | INVALID | N/A |
-*VECTOR* | * | *INTEGER* | Repeats the VECTOR N times. | ["a", "b"] * 2 = ["a", "b", "a", "b"] |
-*VECTOR* | * | *VECTOR* | INVALID | N/A |
-*STRING* | / | *STRING* | Split the string using the second one as separator. | "Hello world" / " " = ["Hello", "world"] |
-*STRING* | / | *INTEGER* | Split the string into N segments. | "abcd" / 2 = ["ab", "cd"] |
-*STRING* | / | *VECTOR* | INVALID | N/A |
-*INTEGER* | / | *STRING* | INVALID | N/A |
-*INTEGER* | / | *INTEGER* | Normal INTEGER division. | 4 / 2 = 2 |
-*INTEGER* | / | *VECTOR* | INVALID | N/A |
-*VECTOR* | / | *STRING* | INVALID | N/A |
-*VECTOR* | / | *INTEGER* | INVALID | N/A |
-*VECTOR* | / | *VECTOR* | INVALID | N/A |
-*STRING* | % | *STRING* | INVALID | N/A |
-*STRING* | % | *INTEGER* | INVALID | N/A |
-*STRING* | % | *VECTOR* | INVALID | N/A |
-*INTEGER* | % | *STRING* | INVALID | N/A |
-*INTEGER* | % | *INTEGER* | Normal integer MODULUS. | 5 % 2 = 1 |
-*INTEGER* | % | *VECTOR* | Returns the N first elements of the vector. | 2 / ["a", "b", "c"] = ["a", "b"] |
-*VECTOR* | % | *STRING* | INVALID | N/A |
-*VECTOR* | % | *INTEGER* | Returns the N last elements of the vector. | ["a", "b", "c"] / 2 = ["b", "c"] |
-*VECTOR* | % | *VECTOR* | INVALID | N/A |
+
 *STRING* | << | *STRING* | INVALID | N/A |
 *STRING* | << | *INTEGER* | INVALID | N/A |
 *STRING* | << | *VECTOR* | INVALID | N/A |
