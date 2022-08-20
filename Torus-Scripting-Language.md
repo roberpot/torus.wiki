@@ -56,10 +56,10 @@ Precedence | Operator | Description | Associativity
 
 Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
-1 | -> | *STRING* | ++ | | INVALID | N/A |
+1 | -> | *STRING* | ++ | | Changes case to upper case. | "abc"++ = "ABC" |
 1 | -> | *INTEGER* | ++ | | Increment integer by 1. | 2++ = 3 |
 1 | -> | *VECTOR* | ++ | | INVALID | N/A |
-1 | -> | *STRING* | -- | | INVALID | N/A |
+1 | -> | *STRING* | -- | | Changes case to lower case. | "ABC"-- = "abc" |
 1 | -> | *INTEGER* | -- | | Decrement integer by 1. | 3-- = 2 |
 1 | -> | *VECTOR* | -- | | INVALID | N/A |
 2 | <- | | - | *STRING* | Reverses the string. | -"abc" = "cba" |
