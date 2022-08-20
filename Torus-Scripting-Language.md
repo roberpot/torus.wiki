@@ -206,6 +206,33 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 9 | -> | *VECTOR* | !== | *STRING* | Always 1. | ["a", "b", "c"] !== "abc" = 1 |
 9 | -> | *VECTOR* | !== | *INTEGER* | Always 1. | ["a", "b", "c"] !== 1 = 1 |
 9 | -> | *VECTOR* | !== | *VECTOR* | Returns 1 if vector has not the same length or at least one element is not equal using "===" operator. | ["a", "b", "c"] !== ["a", "b", "c"] = 0 |
+10 | -> | *STRING* | & | *STRING* | INVALID | N/A |
+10 | -> | *STRING* | & | *INTEGER* | INVALID | N/A |
+10 | -> | *STRING* | & | *VECTOR* | INVALID | N/A |
+10 | -> | *INTEGER* | & | *STRING* | INVALID | N/A |
+10 | -> | *INTEGER* | & | *INTEGER* | Bitwise AND between A and B. | 1 & 3 = 1 |
+10 | -> | *INTEGER* | & | *VECTOR* | INVALID | N/A |
+10 | -> | *VECTOR* | & | *STRING* | INVALID | N/A |
+10 | -> | *VECTOR* | & | *INTEGER* | INVALID | N/A |
+10 | -> | *VECTOR* | & | *VECTOR* | INVALID | N/A |
+11 | -> | *STRING* | ^ | *STRING* | INVALID | N/A |
+11 | -> | *STRING* | ^ | *INTEGER* | INVALID | N/A |
+11 | -> | *STRING* | ^ | *VECTOR* | INVALID | N/A |
+11 | -> | *INTEGER* | ^ | *STRING* | INVALID | N/A |
+11 | -> | *INTEGER* | ^ | *INTEGER* | Bitwise XOR between A and B. | 1 ^ 3 = 0 |
+11 | -> | *INTEGER* | ^ | *VECTOR* | INVALID | N/A |
+11 | -> | *VECTOR* | ^ | *STRING* | INVALID | N/A |
+11 | -> | *VECTOR* | ^ | *INTEGER* | INVALID | N/A |
+11 | -> | *VECTOR* | ^ | *VECTOR* | INVALID | N/A |
+12 | -> | *STRING* | \| | *STRING* | INVALID | N/A |
+12 | -> | *STRING* | \| | *INTEGER* | INVALID | N/A |
+12 | -> | *STRING* | \| | *VECTOR* | INVALID | N/A |
+12 | -> | *INTEGER* | \| | *STRING* | INVALID | N/A |
+12 | -> | *INTEGER* | \| | *INTEGER* | Bitwise OR between A and B. | 1 | 3 = 4 |
+12 | -> | *INTEGER* | \| | *VECTOR* | INVALID | N/A |
+12 | -> | *VECTOR* | \| | *STRING* | INVALID | N/A |
+12 | -> | *VECTOR* | \| | *INTEGER* | INVALID | N/A |
+12 | -> | *VECTOR* | \| | *VECTOR* | INVALID | N/A |
 
 Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
