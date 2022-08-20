@@ -12,6 +12,40 @@ TSP has following data types:
 * VECTOR: this type is a sequence of data (of any type).
 
 # Operators
+## Operator precedence
+
+
+
+Precedence | Operator | Description | Associativity
+:---: | --- | --- | :---: |
+1 | a++ | unary increment | left to right -> |
+1 | a-- | unary decrement |  |
+2 | . | . | . |
+
+# Unary Operators
+
+Operand | Operator | Result  | Example
+--- | :---: | --- | ---
+*STRING* | ++ | INVALID | N/A |
+*INTEGER* | ++ | INVALID | N/A |
+*VECTOR* | ++ | INVALID | N/A |
+*STRING* | -- | INVALID | N/A |
+*INTEGER* | -- | INVALID | N/A |
+*VECTOR* | -- | INVALID | N/A |
+
+Operator | Operand | Result  | Example
+:---: | --- | --- | ---
+! | *STRING* | INVALID | N/A |
+! | *INTEGER* | INVALID | N/A |
+! | *VECTOR* | INVALID | N/A |
+\- | *STRING* | INVALID | N/A |
+\- | *INTEGER* | INVALID | N/A |
+\- | *VECTOR* | INVALID | N/A |
+~ | *STRING* | INVALID | N/A |
+~ | *INTEGER* | INVALID | N/A |
+~ | *VECTOR* | INVALID | N/A |
+
+# Binary Operators
 
 Left Operand | Operator | Righ Operator | Result | Example
 --- | :---: | --- | --- | ---
@@ -60,3 +94,156 @@ Left Operand | Operator | Righ Operator | Result | Example
 *VECTOR* | % | *STRING* | INVALID | N/A |
 *VECTOR* | % | *INTEGER* | Returns the N last elements of the vector. | ["a", "b", "c"] / 2 = ["b", "c"] |
 *VECTOR* | % | *VECTOR* | INVALID | N/A |
+*STRING* | << | *STRING* | INVALID | N/A |
+*STRING* | << | *INTEGER* | INVALID | N/A |
+*STRING* | << | *VECTOR* | INVALID | N/A |
+*INTEGER* | << | *STRING* | INVALID | N/A |
+*INTEGER* | << | *INTEGER* | INVALID | N/A |
+*INTEGER* | << | *VECTOR* | INVALID | N/A |
+*VECTOR* | << | *STRING* | INVALID | N/A |
+*VECTOR* | << | *INTEGER* | INVALID | N/A |
+*VECTOR* | << | *VECTOR* | INVALID | N/A |
+*STRING* | >> | *STRING* | INVALID | N/A |
+*STRING* | >> | *INTEGER* | INVALID | N/A |
+*STRING* | >> | *VECTOR* | INVALID | N/A |
+*INTEGER* | >> | *STRING* | INVALID | N/A |
+*INTEGER* | >> | *INTEGER* | INVALID | N/A |
+*INTEGER* | >> | *VECTOR* | INVALID | N/A |
+*VECTOR* | >> | *STRING* | INVALID | N/A |
+*VECTOR* | >> | *INTEGER* | INVALID | N/A |
+*VECTOR* | >> | *VECTOR* | INVALID | N/A |
+*STRING* | < | *STRING* | INVALID | N/A |
+*STRING* | < | *INTEGER* | INVALID | N/A |
+*STRING* | < | *VECTOR* | INVALID | N/A |
+*INTEGER* | < | *STRING* | INVALID | N/A |
+*INTEGER* | < | *INTEGER* | INVALID | N/A |
+*INTEGER* | < | *VECTOR* | INVALID | N/A |
+*VECTOR* | < | *STRING* | INVALID | N/A |
+*VECTOR* | < | *INTEGER* | INVALID | N/A |
+*VECTOR* | < | *VECTOR* | INVALID | N/A |
+*STRING* | <= | *STRING* | INVALID | N/A |
+*STRING* | <= | *INTEGER* | INVALID | N/A |
+*STRING* | <= | *VECTOR* | INVALID | N/A |
+*INTEGER* | <= | *STRING* | INVALID | N/A |
+*INTEGER* | <= | *INTEGER* | INVALID | N/A |
+*INTEGER* | <= | *VECTOR* | INVALID | N/A |
+*VECTOR* | <= | *STRING* | INVALID | N/A |
+*VECTOR* | <= | *INTEGER* | INVALID | N/A |
+*VECTOR* | <= | *VECTOR* | INVALID | N/A |
+*STRING* | > | *STRING* | INVALID | N/A |
+*STRING* | > | *INTEGER* | INVALID | N/A |
+*STRING* | > | *VECTOR* | INVALID | N/A |
+*INTEGER* | > | *STRING* | INVALID | N/A |
+*INTEGER* | > | *INTEGER* | INVALID | N/A |
+*INTEGER* | > | *VECTOR* | INVALID | N/A |
+*VECTOR* | > | *STRING* | INVALID | N/A |
+*VECTOR* | > | *INTEGER* | INVALID | N/A |
+*VECTOR* | > | *VECTOR* | INVALID | N/A |
+*STRING* | >= | *STRING* | INVALID | N/A |
+*STRING* | >= | *INTEGER* | INVALID | N/A |
+*STRING* | >= | *VECTOR* | INVALID | N/A |
+*INTEGER* | >= | *STRING* | INVALID | N/A |
+*INTEGER* | >= | *INTEGER* | INVALID | N/A |
+*INTEGER* | >= | *VECTOR* | INVALID | N/A |
+*VECTOR* | >= | *STRING* | INVALID | N/A |
+*VECTOR* | >= | *INTEGER* | INVALID | N/A |
+*VECTOR* | >= | *VECTOR* | INVALID | N/A |
+*STRING* | == | *STRING* | INVALID | N/A |
+*STRING* | == | *INTEGER* | INVALID | N/A |
+*STRING* | == | *VECTOR* | INVALID | N/A |
+*INTEGER* | == | *STRING* | INVALID | N/A |
+*INTEGER* | == | *INTEGER* | INVALID | N/A |
+*INTEGER* | == | *VECTOR* | INVALID | N/A |
+*VECTOR* | == | *STRING* | INVALID | N/A |
+*VECTOR* | == | *INTEGER* | INVALID | N/A |
+*VECTOR* | == | *VECTOR* | INVALID | N/A |
+*STRING* | != | *STRING* | INVALID | N/A |
+*STRING* | != | *INTEGER* | INVALID | N/A |
+*STRING* | != | *VECTOR* | INVALID | N/A |
+*INTEGER* | != | *STRING* | INVALID | N/A |
+*INTEGER* | != | *INTEGER* | INVALID | N/A |
+*INTEGER* | != | *VECTOR* | INVALID | N/A |
+*VECTOR* | != | *STRING* | INVALID | N/A |
+*VECTOR* | != | *INTEGER* | INVALID | N/A |
+*VECTOR* | != | *VECTOR* | INVALID | N/A |
+*STRING* | === | *STRING* | INVALID | N/A |
+*STRING* | === | *INTEGER* | INVALID | N/A |
+*STRING* | === | *VECTOR* | INVALID | N/A |
+*INTEGER* | === | *STRING* | INVALID | N/A |
+*INTEGER* | === | *INTEGER* | INVALID | N/A |
+*INTEGER* | === | *VECTOR* | INVALID | N/A |
+*VECTOR* | === | *STRING* | INVALID | N/A |
+*VECTOR* | === | *INTEGER* | INVALID | N/A |
+*VECTOR* | === | *VECTOR* | INVALID | N/A |
+*STRING* | !== | *STRING* | INVALID | N/A |
+*STRING* | !== | *INTEGER* | INVALID | N/A |
+*STRING* | !== | *VECTOR* | INVALID | N/A |
+*INTEGER* | !== | *STRING* | INVALID | N/A |
+*INTEGER* | !== | *INTEGER* | INVALID | N/A |
+*INTEGER* | !== | *VECTOR* | INVALID | N/A |
+*VECTOR* | !== | *STRING* | INVALID | N/A |
+*VECTOR* | !== | *INTEGER* | INVALID | N/A |
+*VECTOR* | !== | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
+*STRING* |  | *STRING* | INVALID | N/A |
+*STRING* |  | *INTEGER* | INVALID | N/A |
+*STRING* |  | *VECTOR* | INVALID | N/A |
+*INTEGER* |  | *STRING* | INVALID | N/A |
+*INTEGER* |  | *INTEGER* | INVALID | N/A |
+*INTEGER* |  | *VECTOR* | INVALID | N/A |
+*VECTOR* |  | *STRING* | INVALID | N/A |
+*VECTOR* |  | *INTEGER* | INVALID | N/A |
+*VECTOR* |  | *VECTOR* | INVALID | N/A |
