@@ -233,6 +233,15 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 12 | -> | *VECTOR* | \| | *STRING* | INVALID | N/A |
 12 | -> | *VECTOR* | \| | *INTEGER* | INVALID | N/A |
 12 | -> | *VECTOR* | \| | *VECTOR* | INVALID | N/A |
+13 | -> | *STRING* | && | *STRING* | INVALID | N/A |
+13 | -> | *STRING* | && | *INTEGER* | INVALID | N/A |
+13 | -> | *STRING* | && | *VECTOR* | INVALID | N/A |
+13 | -> | *INTEGER* | && | *STRING* | INVALID | N/A |
+13 | -> | *INTEGER* | && | *INTEGER* | 1 if A and B are not equal to 0. | 2 && 3 = 1 |
+13 | -> | *INTEGER* | && | *VECTOR* | INVALID | N/A |
+13 | -> | *VECTOR* | && | *STRING* | INVALID | N/A |
+13 | -> | *VECTOR* | && | *INTEGER* | INVALID | N/A |
+13 | -> | *VECTOR* | && | *VECTOR* | INVALID | N/A |
 
 Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
