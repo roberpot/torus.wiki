@@ -14,8 +14,6 @@ TSP has following data types:
 # Operators
 ## Operator precedence
 
-
-
 Precedence | Operator | Description | Associativity
 :---: | --- | --- | :---: |
 1 | a ++ | unary increment | left to right -> |
@@ -54,30 +52,45 @@ Precedence | Operator | Description | Associativity
 15 | a \|= b | Compound assignment by bitwise or | N/A |
 
 
-# Unary Operators
+## Operator full reference
 
-Operand | Operator | Result  | Example
---- | :---: | --- | ---
-*STRING* | ++ | INVALID | N/A |
-*INTEGER* | ++ | INVALID | N/A |
-*VECTOR* | ++ | INVALID | N/A |
-*STRING* | -- | INVALID | N/A |
-*INTEGER* | -- | INVALID | N/A |
-*VECTOR* | -- | INVALID | N/A |
+Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
+--- | :---: | --- | :---: | --- | --- | --- |
+1 | -> | *STRING* | ++ | | INVALID | N/A |
+1 | -> | *INTEGER* | ++ | | Increment integer by 1. | 2++ = 3 |
+1 | -> | *VECTOR* | ++ | | INVALID | N/A |
+1 | -> | *STRING* | -- | | INVALID | N/A |
+1 | -> | *INTEGER* | -- | | Decrement integer by 1. | 3-- = 2 |
+1 | -> | *VECTOR* | -- | | INVALID | N/A |
+2 | <- | | - | *STRING* | Reverses the string. | -"abc" = "cba" |
+2 | <- | | - | *INTEGER* | Inverse the integer. | --5 = 5 |
+2 | <- | | - | *VECTOR* | Reverses the vector. | -["a", "b", "c"] = ["c", "b", "a"] |
+3 | <- | | ~ | *STRING* | Invert case of the string. | ~"AbC" = "aBc" |
+3 | <- | | ~ | *INTEGER* | Bitwise not of the integer. | ~ 0xFFFFFFFFFFFFFFF0 = 0x000000000000000F |
+3 | <- | | ~ | *VECTOR* | INVALID | N/A |
+4 | <- | | ! | *STRING* | INVALID | N/A |
+4 | <- | | ! | *INTEGER* | 0 if integer is not equal to 0, 1 if is equal to 0. | !4 = 0 |
+4 | <- | | ! | *VECTOR* | INVALID | N/A |
 
-Operator | Operand | Result  | Example
-:---: | --- | --- | ---
-! | *STRING* | INVALID | N/A |
-! | *INTEGER* | INVALID | N/A |
-! | *VECTOR* | INVALID | N/A |
-\- | *STRING* | INVALID | N/A |
-\- | *INTEGER* | INVALID | N/A |
-\- | *VECTOR* | INVALID | N/A |
-~ | *STRING* | INVALID | N/A |
-~ | *INTEGER* | INVALID | N/A |
-~ | *VECTOR* | INVALID | N/A |
 
-# Binary Operators
+ | -> | *INTEGER* |  | | INVALID | N/A |
+ | -> | *VECTOR* |  | | INVALID | N/A |
+ | -> | *STRING* |  | | INVALID | N/A |
+ | -> | *INTEGER* |  | | INVALID | N/A |
+ | -> | *VECTOR* |  | | INVALID | N/A |
+ | -> | *STRING* |  | | INVALID | N/A |
+ | -> | *INTEGER* |  | | INVALID | N/A |
+ | -> | *VECTOR* |  | | INVALID | N/A |
+ | -> | *STRING* |  | | INVALID | N/A |
+ | -> | *INTEGER* |  | | INVALID | N/A |
+ | -> | *VECTOR* |  | | INVALID | N/A |
+ | -> | *STRING* |  | | INVALID | N/A |
+ | -> | *INTEGER* |  | | INVALID | N/A |
+ | -> | *VECTOR* |  | | INVALID | N/A |
+ | -> | *STRING* |  | | INVALID | N/A |
+ | -> | *INTEGER* |  | | INVALID | N/A |
+ | -> | *VECTOR* |  | | INVALID | N/A |
+
 
 Left Operand | Operator | Righ Operator | Result | Example
 --- | :---: | --- | --- | ---
