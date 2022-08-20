@@ -51,12 +51,12 @@ Left Operand | Operator | Righ Operator | Result | Example
 *VECTOR* | / | *STRING* | INVALID | N/A |
 *VECTOR* | / | *INTEGER* | INVALID | N/A |
 *VECTOR* | / | *VECTOR* | INVALID | N/A |
-*STRING* | % | *STRING* | | |
-*STRING* | % | *INTEGER* | | |
-*STRING* | % | *VECTOR* | | |
-*INTEGER* | % | *STRING* | | |
-*INTEGER* | % | *INTEGER* | | |
-*INTEGER* | % | *VECTOR* | | |
-*VECTOR* | % | *STRING* | | |
-*VECTOR* | % | *INTEGER* | | |
-*VECTOR* | % | *VECTOR* | | |
+*STRING* | % | *STRING* | INVALID | N/A |
+*STRING* | % | *INTEGER* | INVALID | N/A |
+*STRING* | % | *VECTOR* | INVALID | N/A |
+*INTEGER* | % | *STRING* | INVALID | N/A |
+*INTEGER* | % | *INTEGER* | Normal integer MODULUS. | 5 % 2 = 1 |
+*INTEGER* | % | *VECTOR* | Returns the N first elements of the vector. | 2 / ["a", "b", "c"] = ["a", "b"] |
+*VECTOR* | % | *STRING* | INVALID | N/A |
+*VECTOR* | % | *INTEGER* | Returns the N last elements of the vector. | ["a", "b", "c"] / 2 = ["b", "c"] |
+*VECTOR* | % | *VECTOR* | INVALID | N/A |
