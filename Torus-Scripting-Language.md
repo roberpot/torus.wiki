@@ -68,9 +68,9 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 3 | <- | | ~ | *STRING* | Invert case of the string. | ~"AbC" = "aBc" |
 3 | <- | | ~ | *INTEGER* | Bitwise not of the integer. | ~ 0xFFFFFFFFFFFFFFF0 = 0x000000000000000F |
 3 | <- | | ~ | *VECTOR* | INVALID | N/A |
-4 | <- | | ! | *STRING* | INVALID | N/A |
+4 | <- | | ! | *STRING* | Returns the length of the string. | !"abc" = 3 |
 4 | <- | | ! | *INTEGER* | 0 if integer is not equal to 0, 1 if is equal to 0. | !4 = 0 |
-4 | <- | | ! | *VECTOR* | INVALID | N/A |
+4 | <- | | ! | *VECTOR* | Returns the length of the vector | !["a", "b", "c"] = 3 |
 5 | -> | *STRING* | * | *STRING* | INVALID | N/A |
 5 | -> | *STRING* | * | *INTEGER* | Repeats the string N times. | "abc" * 3 = "abcabcabc" |
 5 | -> | *STRING* | * | *VECTOR* | INVALID | N/A |
@@ -134,38 +134,38 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 7 | -> | *VECTOR* | >> | *STRING* | INVALID | N/A |
 7 | -> | *VECTOR* | >> | *INTEGER* | Shift right the vector elements N times. | ["a", "b", "c"] >> 2 = ["b", "c", "a"]
 7 | -> | *VECTOR* | >> | *VECTOR* | INVALID | N/A |
-8 | -> | *STRING* | < | *STRING* | Returns 1 if string A is lexicographic | N/A |
+8 | -> | *STRING* | < | *STRING* | Returns 1 if A is lexicographically lesser than B.  | "a" < "b" = 1 |
 8 | -> | *STRING* | < | *INTEGER* | INVALID | N/A |
 8 | -> | *STRING* | < | *VECTOR* | INVALID | N/A |
 8 | -> | *INTEGER* | < | *STRING* | INVALID | N/A |
-8 | -> | *INTEGER* | < | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | < | *INTEGER* | Returns 1 if A is lesser than B. | 3 < 4 = 1 |
 8 | -> | *INTEGER* | < | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | < | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | < | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | < | *VECTOR* | INVALID | N/A |
-8 | -> | *STRING* | <= | *STRING* | INVALID | N/A |
+8 | -> | *STRING* | <= | *STRING* | Returns 1 if A is lexicographically lesser than or equal to B.  | "a" <= "a" = 1 |
 8 | -> | *STRING* | <= | *INTEGER* | INVALID | N/A |
 8 | -> | *STRING* | <= | *VECTOR* | INVALID | N/A |
 8 | -> | *INTEGER* | <= | *STRING* | INVALID | N/A |
-8 | -> | *INTEGER* | <= | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | <= | *INTEGER* | Returns 1 if A is lesser than or equal to B. | 3 <= 3 = 1 |
 8 | -> | *INTEGER* | <= | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | <= | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | <= | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | <= | *VECTOR* | INVALID | N/A |
-8 | -> | *STRING* | > | *STRING* | INVALID | N/A |
+8 | -> | *STRING* | > | *STRING* | Returns 1 if A is lexicographically greater than B.  | "a" > "b" = 0 |
 8 | -> | *STRING* | > | *INTEGER* | INVALID | N/A |
 8 | -> | *STRING* | > | *VECTOR* | INVALID | N/A |
 8 | -> | *INTEGER* | > | *STRING* | INVALID | N/A |
-8 | -> | *INTEGER* | > | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | > | *INTEGER* | Returns 1 if A is greater than B. | 3 > 4 = 0 |
 8 | -> | *INTEGER* | > | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | > | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | > | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | > | *VECTOR* | INVALID | N/A |
-8 | -> | *STRING* | >= | *STRING* | INVALID | N/A |
+8 | -> | *STRING* | >= | *STRING* | Returns 1 if A is lexicographically greater than or equal to B.  | "a" >= "a" = 1 |
 8 | -> | *STRING* | >= | *INTEGER* | INVALID | N/A |
 8 | -> | *STRING* | >= | *VECTOR* | INVALID | N/A |
 8 | -> | *INTEGER* | >= | *STRING* | INVALID | N/A |
-8 | -> | *INTEGER* | >= | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | >= | *INTEGER* | Returns 1 if A is greater than or equal to B. | 3 >= 3 = 1 |
 8 | -> | *INTEGER* | >= | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | >= | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | >= | *INTEGER* | INVALID | N/A |
