@@ -54,7 +54,7 @@ Precedence | Operator | Description | Associativity
 
 ## Operator full reference
 
-Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
+Pre. | Assoc. | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
 1 | -> | *STRING* | ++ | | INVALID | N/A |
 1 | -> | *INTEGER* | ++ | | Increment integer by 1. | 2++ = 3 |
