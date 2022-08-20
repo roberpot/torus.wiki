@@ -205,7 +205,7 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 9 | -> | *INTEGER* | !== | *VECTOR* | Always 1. | 1 !== ["a", "b", "c"] = 1 |
 9 | -> | *VECTOR* | !== | *STRING* | Always 1. | ["a", "b", "c"] !== "abc" = 1 |
 9 | -> | *VECTOR* | !== | *INTEGER* | Always 1. | ["a", "b", "c"] !== 1 = 1 |
-9 | -> | *VECTOR* | !== | *VECTOR* | Returns 1 if vector has not the same length or at least one element is not equal using "==" operator. | ["a", "b", "c"] !== ["a", "b", "c"] = 0 |
+9 | -> | *VECTOR* | !== | *VECTOR* | Returns 1 if vector has not the same length or at least one element is not equal using "===" operator. | ["a", "b", "c"] !== ["a", "b", "c"] = 0 |
 
 Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
