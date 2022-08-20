@@ -135,36 +135,36 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 7 | -> | *VECTOR* | >> | *INTEGER* | Shift right the vector elements N times. | ["a", "b", "c"] >> 2 = ["b", "c", "a"]
 7 | -> | *VECTOR* | >> | *VECTOR* | INVALID | N/A |
 8 | -> | *STRING* | < | *STRING* | Returns 1 if A is lexicographically lesser than B.  | "a" < "b" = 1 |
-8 | -> | *STRING* | < | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | < | *INTEGER* | Returns 1 if A is lexicographically lesser than B transformed to string.  | "1" < 2 = 1 |
 8 | -> | *STRING* | < | *VECTOR* | INVALID | N/A |
-8 | -> | *INTEGER* | < | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | < | *STRING* | Returns 1 if A transformed to string is lexicographically lesser than B.  | 1 < "2" = 1 |
 8 | -> | *INTEGER* | < | *INTEGER* | Returns 1 if A is lesser than B. | 3 < 4 = 1 |
 8 | -> | *INTEGER* | < | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | < | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | < | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | < | *VECTOR* | INVALID | N/A |
 8 | -> | *STRING* | <= | *STRING* | Returns 1 if A is lexicographically lesser than or equal to B.  | "a" <= "a" = 1 |
-8 | -> | *STRING* | <= | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | <= | *INTEGER* | Returns 1 if A is lexicographically lesser than or equal to B transformed to string.  | "1" <= 1 = 1 |
 8 | -> | *STRING* | <= | *VECTOR* | INVALID | N/A |
-8 | -> | *INTEGER* | <= | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | <= | *STRING* | Returns 1 if A transformed to string is lexicographically lesser than or equal to B.  | 1 <= "1" = 1 |
 8 | -> | *INTEGER* | <= | *INTEGER* | Returns 1 if A is lesser than or equal to B. | 3 <= 3 = 1 |
 8 | -> | *INTEGER* | <= | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | <= | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | <= | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | <= | *VECTOR* | INVALID | N/A |
 8 | -> | *STRING* | > | *STRING* | Returns 1 if A is lexicographically greater than B.  | "a" > "b" = 0 |
-8 | -> | *STRING* | > | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | > | *INTEGER* | Returns 1 if A is lexicographically greater than B transformed to string.  | "3" > 2 = 1 |
 8 | -> | *STRING* | > | *VECTOR* | INVALID | N/A |
-8 | -> | *INTEGER* | > | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | > | Returns 1 if A transformed to string is lexicographically greater than B.  | 3 > "2" = 1 |
 8 | -> | *INTEGER* | > | *INTEGER* | Returns 1 if A is greater than B. | 3 > 4 = 0 |
 8 | -> | *INTEGER* | > | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | > | *STRING* | INVALID | N/A |
 8 | -> | *VECTOR* | > | *INTEGER* | INVALID | N/A |
 8 | -> | *VECTOR* | > | *VECTOR* | INVALID | N/A |
 8 | -> | *STRING* | >= | *STRING* | Returns 1 if A is lexicographically greater than or equal to B.  | "a" >= "a" = 1 |
-8 | -> | *STRING* | >= | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | >= | *INTEGER* | Returns 1 if A is lexicographically greater than or equal to B transformed to string.  | "3" >= 3 = 1 |
 8 | -> | *STRING* | >= | *VECTOR* | INVALID | N/A |
-8 | -> | *INTEGER* | >= | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | >= | Returns 1 if A transformed to string is lexicographically greater than or equal to B.  | 3 >= "3" = 1 |
 8 | -> | *INTEGER* | >= | *INTEGER* | Returns 1 if A is greater than or equal to B. | 3 >= 3 = 1 |
 8 | -> | *INTEGER* | >= | *VECTOR* | INVALID | N/A |
 8 | -> | *VECTOR* | >= | *STRING* | INVALID | N/A |
