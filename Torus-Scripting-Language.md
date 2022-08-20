@@ -134,6 +134,42 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 7 | -> | *VECTOR* | >> | *STRING* | INVALID | N/A |
 7 | -> | *VECTOR* | >> | *INTEGER* | Shift right the vector elements N times. | ["a", "b", "c"] >> 2 = ["b", "c", "a"]
 7 | -> | *VECTOR* | >> | *VECTOR* | INVALID | N/A |
+8 | -> | *STRING* | < | *STRING* | Returns 1 if string A is lexicographic | N/A |
+8 | -> | *STRING* | < | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | < | *VECTOR* | INVALID | N/A |
+8 | -> | *INTEGER* | < | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | < | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | < | *VECTOR* | INVALID | N/A |
+8 | -> | *VECTOR* | < | *STRING* | INVALID | N/A |
+8 | -> | *VECTOR* | < | *INTEGER* | INVALID | N/A |
+8 | -> | *VECTOR* | < | *VECTOR* | INVALID | N/A |
+8 | -> | *STRING* | <= | *STRING* | INVALID | N/A |
+8 | -> | *STRING* | <= | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | <= | *VECTOR* | INVALID | N/A |
+8 | -> | *INTEGER* | <= | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | <= | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | <= | *VECTOR* | INVALID | N/A |
+8 | -> | *VECTOR* | <= | *STRING* | INVALID | N/A |
+8 | -> | *VECTOR* | <= | *INTEGER* | INVALID | N/A |
+8 | -> | *VECTOR* | <= | *VECTOR* | INVALID | N/A |
+8 | -> | *STRING* | > | *STRING* | INVALID | N/A |
+8 | -> | *STRING* | > | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | > | *VECTOR* | INVALID | N/A |
+8 | -> | *INTEGER* | > | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | > | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | > | *VECTOR* | INVALID | N/A |
+8 | -> | *VECTOR* | > | *STRING* | INVALID | N/A |
+8 | -> | *VECTOR* | > | *INTEGER* | INVALID | N/A |
+8 | -> | *VECTOR* | > | *VECTOR* | INVALID | N/A |
+8 | -> | *STRING* | >= | *STRING* | INVALID | N/A |
+8 | -> | *STRING* | >= | *INTEGER* | INVALID | N/A |
+8 | -> | *STRING* | >= | *VECTOR* | INVALID | N/A |
+8 | -> | *INTEGER* | >= | *STRING* | INVALID | N/A |
+8 | -> | *INTEGER* | >= | *INTEGER* | INVALID | N/A |
+8 | -> | *INTEGER* | >= | *VECTOR* | INVALID | N/A |
+8 | -> | *VECTOR* | >= | *STRING* | INVALID | N/A |
+8 | -> | *VECTOR* | >= | *INTEGER* | INVALID | N/A |
+8 | -> | *VECTOR* | >= | *VECTOR* | INVALID | N/A |
 
 Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
@@ -154,42 +190,6 @@ Precedence | Associativity | Operand A | Operator | Operand B | Result | Example
 
 Left Operand | Operator | Right Operator | Result | Example
 --- | :---: | --- | --- | ---
-*STRING* | < | *STRING* | INVALID | N/A |
-*STRING* | < | *INTEGER* | INVALID | N/A |
-*STRING* | < | *VECTOR* | INVALID | N/A |
-*INTEGER* | < | *STRING* | INVALID | N/A |
-*INTEGER* | < | *INTEGER* | INVALID | N/A |
-*INTEGER* | < | *VECTOR* | INVALID | N/A |
-*VECTOR* | < | *STRING* | INVALID | N/A |
-*VECTOR* | < | *INTEGER* | INVALID | N/A |
-*VECTOR* | < | *VECTOR* | INVALID | N/A |
-*STRING* | <= | *STRING* | INVALID | N/A |
-*STRING* | <= | *INTEGER* | INVALID | N/A |
-*STRING* | <= | *VECTOR* | INVALID | N/A |
-*INTEGER* | <= | *STRING* | INVALID | N/A |
-*INTEGER* | <= | *INTEGER* | INVALID | N/A |
-*INTEGER* | <= | *VECTOR* | INVALID | N/A |
-*VECTOR* | <= | *STRING* | INVALID | N/A |
-*VECTOR* | <= | *INTEGER* | INVALID | N/A |
-*VECTOR* | <= | *VECTOR* | INVALID | N/A |
-*STRING* | > | *STRING* | INVALID | N/A |
-*STRING* | > | *INTEGER* | INVALID | N/A |
-*STRING* | > | *VECTOR* | INVALID | N/A |
-*INTEGER* | > | *STRING* | INVALID | N/A |
-*INTEGER* | > | *INTEGER* | INVALID | N/A |
-*INTEGER* | > | *VECTOR* | INVALID | N/A |
-*VECTOR* | > | *STRING* | INVALID | N/A |
-*VECTOR* | > | *INTEGER* | INVALID | N/A |
-*VECTOR* | > | *VECTOR* | INVALID | N/A |
-*STRING* | >= | *STRING* | INVALID | N/A |
-*STRING* | >= | *INTEGER* | INVALID | N/A |
-*STRING* | >= | *VECTOR* | INVALID | N/A |
-*INTEGER* | >= | *STRING* | INVALID | N/A |
-*INTEGER* | >= | *INTEGER* | INVALID | N/A |
-*INTEGER* | >= | *VECTOR* | INVALID | N/A |
-*VECTOR* | >= | *STRING* | INVALID | N/A |
-*VECTOR* | >= | *INTEGER* | INVALID | N/A |
-*VECTOR* | >= | *VECTOR* | INVALID | N/A |
 *STRING* | == | *STRING* | INVALID | N/A |
 *STRING* | == | *INTEGER* | INVALID | N/A |
 *STRING* | == | *VECTOR* | INVALID | N/A |
