@@ -54,7 +54,7 @@ Precedence | Operator | Description | Associativity
 
 ## Operator full reference
 
-Pre. | Assoc. | Operand A | Operator | Operand B | Result | Example | 
+Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
 1 | -> | *STRING* | ++ | | INVALID | N/A |
 1 | -> | *INTEGER* | ++ | | Increment integer by 1. | 2++ = 3 |
@@ -98,66 +98,62 @@ Pre. | Assoc. | Operand A | Operator | Operand B | Result | Example |
 5 | -> | *VECTOR* | % | *STRING* | INVALID | N/A |
 5 | -> | *VECTOR* | % | *INTEGER* | Returns the N last elements of the vector. | ["a", "b", "c"] % 2 = ["b", "c"] |
 5 | -> | *VECTOR* | % | *VECTOR* | INVALID | N/A |
-
-
-
+6 | -> | *STRING* | + | *STRING* | Append the second STRING to the first one. | "a" + "b" = "ab"
+6 | -> | *STRING* | + | *INTEGER* | Transform the INTEGER into a STRING and append it to the STRING. | "a" + 2 = "a2" |
+6 | -> | *STRING* | + | *VECTOR* | INVALID | Prepend the STRING into the VECTOR. | "a" + [1, "b"] = ["a", 1, "b"] |
+6 | -> | *INTEGER* | + | *STRING* | Transform the INTEGER into a STRING and is prepended to the STRING. | 2 + "a" = "2a" |
+6 | -> | *INTEGER* | + | *INTEGER* | Normal INTEGER sum | 1 + 2 = 3 |
+6 | -> | *INTEGER* | + | *VECTOR* | Prepend the INTEGER to the VECTOR. | 1 + [2, "a"] = [1, 2, "a"] |
+6 | -> | *VECTOR* | + | *STRING* | Append the STRING to the VECTOR. | [1, "a"] + "b" = [1, "a", "b"] |
+6 | -> | *VECTOR* | + | *INTEGER* | Append the INTEGER to the VECTOR. | [1, "a"] + 2 = [1, "a", 2] |
+6 | -> | *VECTOR* | + | *VECTOR* | Append the second VECTOR at the end of the first one. | [1, "a"] + [2, "b"] = [1, "a", 2, "b"] |
+6 | -> | *STRING* | - | *STRING* | Remove the characters of the second STRING from the first one. | "babaca" - "bc" = "aaa" |
+6 | -> | *STRING* | - | *INTEGER* | Removes the last N characters from the STRING. | "abcd" - 2 = "ab" |
+6 | -> | *STRING* | - | *VECTOR* | INVALID | N/A |
+6 | -> | *INTEGER* | - | *STRING* | Removes the first N characters from the STRING. | 1 - "abcd" = "bcd" |
+6 | -> | *INTEGER* | - | *INTEGER* | Normal INTEGER substraction. | 3 - 2 = 1 |
+6 | -> | *INTEGER* | - | *VECTOR* | Removes the first N entries of the VECTOR. | 2 - ["a", "b", "c", "d"] = ["c", "d"] |
+6 | -> | *VECTOR* | - | *STRING* | INVALID | N/A |
+6 | -> | *VECTOR* | - | *INTEGER* | Removes the last N entries from the VECTOR. | ["a", "b", "c", "d"] - 2 = ["a", "b"] |
+6 | -> | *VECTOR* | - | *VECTOR* | Remove the entries of the second VECTOR from the first one. | ["a", "b", "c", "d"] - ["a", "b"] = ["c", "d"] |
+7 | -> | *STRING* | << | *STRING* | INVALID | N/A |
+7 | -> | *STRING* | << | *INTEGER* | Shift left the string characters N times. | "abc" << 2 = "cab" |
+7 | -> | *STRING* | << | *VECTOR* | INVALID | N/A |
+7 | -> | *INTEGER* | << | *STRING* | INVALID | N/A |
+7 | -> | *INTEGER* | << | *INTEGER* | Bitwise shift left the A integer B times. | 1 << 3 = 8 |
+7 | -> | *INTEGER* | << | *VECTOR* | INVALID | N/A |
+7 | -> | *VECTOR* | << | *STRING* | INVALID | N/A |
+7 | -> | *VECTOR* | << | *INTEGER* | Shift left the vector elements N times. | ["a", "b", "c"] << 2 = ["c", "a", "b"]
+7 | -> | *VECTOR* | << | *VECTOR* | INVALID | N/A |
+7 | -> | *STRING* | >> | *STRING* | INVALID | N/A |
+7 | -> | *STRING* | >> | *INTEGER* | Shift right the string characters N times. | "abc" >> 2 = "bca" |
+7 | -> | *STRING* | >> | *VECTOR* | INVALID | N/A |
+7 | -> | *INTEGER* | >> | *STRING* | INVALID | N/A |
+7 | -> | *INTEGER* | >> | *INTEGER* | Bitwise shift right the A integer B times. | 8 >> 3 = 1 |
+7 | -> | *INTEGER* | >> | *VECTOR* | INVALID | N/A |
+7 | -> | *VECTOR* | >> | *STRING* | INVALID | N/A |
+7 | -> | *VECTOR* | >> | *INTEGER* | Shift right the vector elements N times. | ["a", "b", "c"] >> 2 = ["b", "c", "a"]
+7 | -> | *VECTOR* | >> | *VECTOR* | INVALID | N/A |
 
 Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
 --- | :---: | --- | :---: | --- | --- | --- |
-5 | -> | *STRING* |  | *STRING* | INVALID | N/A |
-5 | -> | *STRING* |  | *INTEGER* | INVALID | N/A |
-5 | -> | *STRING* |  | *VECTOR* | INVALID | N/A |
-5 | -> | *INTEGER* |  | *STRING* | INVALID | N/A |
-5 | -> | *INTEGER* |  | *INTEGER* | INVALID | N/A |
-5 | -> | *INTEGER* |  | *VECTOR* | INVALID | N/A |
-5 | -> | *VECTOR* |  | *STRING* | INVALID | N/A |
-5 | -> | *VECTOR* |  | *INTEGER* | INVALID | N/A |
-5 | -> | *VECTOR* |  | *VECTOR* | INVALID | N/A |
+ | -> | *STRING* |  | *STRING* | INVALID | N/A |
+ | -> | *STRING* |  | *INTEGER* | INVALID | N/A |
+ | -> | *STRING* |  | *VECTOR* | INVALID | N/A |
+ | -> | *INTEGER* |  | *STRING* | INVALID | N/A |
+ | -> | *INTEGER* |  | *INTEGER* | INVALID | N/A |
+ | -> | *INTEGER* |  | *VECTOR* | INVALID | N/A |
+ | -> | *VECTOR* |  | *STRING* | INVALID | N/A |
+ | -> | *VECTOR* |  | *INTEGER* | INVALID | N/A |
+ | -> | *VECTOR* |  | *VECTOR* | INVALID | N/A |
 
 
 
 
 
 
-Left Operand | Operator | Righ Operator | Result | Example
+Left Operand | Operator | Right Operator | Result | Example
 --- | :---: | --- | --- | ---
-*STRING* | + | *STRING* | Append the second STRING to the first one. | "a" + "b" = "ab"
-*STRING* | + | *INTEGER* | Transform the INTEGER into a STRING and append it to the STRING. | "a" + 2 = "a2" |
-*STRING* | + | *VECTOR* | Prepend the STRING into the VECTOR. | "a" + [1, "b"] = ["a", 1, "b"] |
-*INTEGER* | + | *STRING* | The INTEGER gets transformed into a STRING and is prepended to the STRING. | 2 + "a" = "2a" |
-*INTEGER* | + | *INTEGER* | Both INTEGER are sum and the result is returned. | 1 + 2 = 3 |
-*INTEGER* | + | *VECTOR* | Prepend the INTEGER to the VECTOR. | 1 + [2, "a"] = [1, 2, "a"] |
-*VECTOR* | + | *STRING* | Append the STRING to the VECTOR. | [1, "a"] + "b" = [1, "a", "b"] |
-*VECTOR* | + | *INTEGER* | Append the INTEGER to the VECTOR. | [1, "a"] + 2 = [1, "a", 2] |
-*VECTOR* | + | *VECTOR* | Append the second VECTOR at the end of the first one. | [1, "a"] + [2, "b"] = [1, "a", 2, "b"] |
-*STRING* | - | *STRING* | Remove the characters of the second STRING from the first one. | "babaca" - "bc" = "aaa" |
-*STRING* | - | *INTEGER* | Removes the last N characters from the STRING. | "abcd" - 2 = "ab" |
-*STRING* | - | *VECTOR* | INVALID | N/A |
-*INTEGER* | - | *STRING* | Removes the first N characters from the STRING. | 1 - "abcd" = "bcd" |
-*INTEGER* | - | *INTEGER* | Normal INTEGER substraction. | 3 - 2 = 1 |
-*INTEGER* | - | *VECTOR* | Removes the first N entries of the VECTOR. | 2 - ["a", "b", "c", "d"] = ["c", "d"] |
-*VECTOR* | - | *STRING* | INVALID | N/A |
-*VECTOR* | - | *INTEGER* | Removes the last N entries from the VECTOR. | ["a", "b", "c", "d"] - 2 = ["a", "b"] |
-*VECTOR* | - | *VECTOR* | Remove the entries of the second VECTOR from the first one. | ["a", "b", "c", "d"] - ["a", "b"] = ["c", "d"] |
-
-*STRING* | << | *STRING* | INVALID | N/A |
-*STRING* | << | *INTEGER* | INVALID | N/A |
-*STRING* | << | *VECTOR* | INVALID | N/A |
-*INTEGER* | << | *STRING* | INVALID | N/A |
-*INTEGER* | << | *INTEGER* | INVALID | N/A |
-*INTEGER* | << | *VECTOR* | INVALID | N/A |
-*VECTOR* | << | *STRING* | INVALID | N/A |
-*VECTOR* | << | *INTEGER* | INVALID | N/A |
-*VECTOR* | << | *VECTOR* | INVALID | N/A |
-*STRING* | >> | *STRING* | INVALID | N/A |
-*STRING* | >> | *INTEGER* | INVALID | N/A |
-*STRING* | >> | *VECTOR* | INVALID | N/A |
-*INTEGER* | >> | *STRING* | INVALID | N/A |
-*INTEGER* | >> | *INTEGER* | INVALID | N/A |
-*INTEGER* | >> | *VECTOR* | INVALID | N/A |
-*VECTOR* | >> | *STRING* | INVALID | N/A |
-*VECTOR* | >> | *INTEGER* | INVALID | N/A |
-*VECTOR* | >> | *VECTOR* | INVALID | N/A |
 *STRING* | < | *STRING* | INVALID | N/A |
 *STRING* | < | *INTEGER* | INVALID | N/A |
 *STRING* | < | *VECTOR* | INVALID | N/A |
@@ -230,66 +226,4 @@ Left Operand | Operator | Righ Operator | Result | Example
 *VECTOR* | !== | *STRING* | INVALID | N/A |
 *VECTOR* | !== | *INTEGER* | INVALID | N/A |
 *VECTOR* | !== | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
-*STRING* |  | *STRING* | INVALID | N/A |
-*STRING* |  | *INTEGER* | INVALID | N/A |
-*STRING* |  | *VECTOR* | INVALID | N/A |
-*INTEGER* |  | *STRING* | INVALID | N/A |
-*INTEGER* |  | *INTEGER* | INVALID | N/A |
-*INTEGER* |  | *VECTOR* | INVALID | N/A |
-*VECTOR* |  | *STRING* | INVALID | N/A |
-*VECTOR* |  | *INTEGER* | INVALID | N/A |
-*VECTOR* |  | *VECTOR* | INVALID | N/A |
+
