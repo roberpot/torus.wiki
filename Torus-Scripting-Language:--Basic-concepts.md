@@ -56,7 +56,7 @@ More info in [Defname context](https://github.com/roberpot/torus/wiki/Torus-Scri
 
 ### Dialog context
 
-This context defines the View layer of a dialog (a window showed in game to interact with).
+This context defines the View layer of a dialog (an interactable window).
 
 More info in [Dialog context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Dialog)
 
