@@ -15,14 +15,6 @@ Torus has a DSL (domain specific language) called Torus Scripting Language (TSL)
 - [Functions](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Functions)
 - TODO: Artifact declarations
 
-# Data Types
-
-TSP has following data types:
-* INTEGER: this type is a signed 64 bits integer.
-* STRING: this type is a NULL terminated string.
-* VECTOR: this type is a sequence of data (of any type).
-
-
 
 # Operators
 ## Operator precedence
