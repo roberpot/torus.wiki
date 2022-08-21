@@ -76,7 +76,7 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 1 | -> | *INTEGER* | -- | | Decrement integer by 1. | 3-- = 2 |
 1 | -> | *VECTOR* | -- | | INVALID | N/A |
 2 | <- | | - | *STRING* | Reverses the string. | -"abc" = "cba" |
-2 | <- | | - | *INTEGER* | Inverse the integer. | --5 = 5 |
+2 | <- | | - | *INTEGER* | Inverse the integer. | - - 5 = 5 |
 2 | <- | | - | *VECTOR* | Reverses the vector. | -["a", "b", "c"] = ["c", "b", "a"] |
 3 | <- | | ~ | *STRING* | Invert case of the string. | ~"AbC" = "aBc" |
 3 | <- | | ~ | *INTEGER* | Bitwise not of the integer. | ~ 0xFFFFFFFFFFFFFFF0 = 0x000000000000000F |
@@ -105,7 +105,7 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 5 | -> | *STRING* | % | *STRING* | INVALID | N/A |
 5 | -> | *STRING* | % | *INTEGER* | Returns the N last elements of the string. | "abcd" % 2 = "cd" |
 5 | -> | *STRING* | % | *VECTOR* | INVALID | N/A |
-5 | -> | *INTEGER* | % | *STRING* | Returns the N first elements of the string. | "abcd" % 2 = "ab" |
+5 | -> | *INTEGER* | % | *STRING* | Returns the N first elements of the string. | 2 % "abcd" = "ab" |
 5 | -> | *INTEGER* | % | *INTEGER* | Normal integer MODULUS. | 5 % 2 = 1 |
 5 | -> | *INTEGER* | % | *VECTOR* | Returns the N first elements of the vector. | 2 % ["a", "b", "c"] = ["a", "b"] |
 5 | -> | *VECTOR* | % | *STRING* | INVALID | N/A |
@@ -113,7 +113,7 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 5 | -> | *VECTOR* | % | *VECTOR* | INVALID | N/A |
 6 | -> | *STRING* | + | *STRING* | Append the second STRING to the first one. | "a" + "b" = "ab"
 6 | -> | *STRING* | + | *INTEGER* | Transform the INTEGER into a STRING and append it to the STRING. | "a" + 2 = "a2" |
-6 | -> | *STRING* | + | *VECTOR* | INVALID | Prepend the STRING into the VECTOR. | "a" + [1, "b"] = ["a", 1, "b"] |
+6 | -> | *STRING* | + | *VECTOR* | Prepend the STRING into the VECTOR. | "a" + [1, "b"] = ["a", 1, "b"] |
 6 | -> | *INTEGER* | + | *STRING* | Transform the INTEGER into a STRING and is prepended to the STRING. | 2 + "a" = "2a" |
 6 | -> | *INTEGER* | + | *INTEGER* | Normal INTEGER sum | 1 + 2 = 3 |
 6 | -> | *INTEGER* | + | *VECTOR* | Prepend the INTEGER to the VECTOR. | 1 + [2, "a"] = [1, 2, "a"] |
