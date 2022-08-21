@@ -120,7 +120,7 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 6 | -> | *VECTOR* | + | *STRING* | Append the STRING to the VECTOR. | [1, "a"] + "b" = [1, "a", "b"] |
 6 | -> | *VECTOR* | + | *INTEGER* | Append the INTEGER to the VECTOR. | [1, "a"] + 2 = [1, "a", 2] |
 6 | -> | *VECTOR* | + | *VECTOR* | Append the second VECTOR at the end of the first one. | [1, "a"] + [2, "b"] = [1, "a", 2, "b"] |
-6 | -> | *STRING* | - | *STRING* | Remove the characters of the second STRING from the first one. | "babaca" - "bc" = "aaa" |
+6 | -> | *STRING* | - | *STRING* | Remove the second STRING appearances from the first one. | "babacaba" - "ba" = "ca" |
 6 | -> | *STRING* | - | *INTEGER* | Removes the last N characters from the STRING. | "abcd" - 2 = "ab" |
 6 | -> | *STRING* | - | *VECTOR* | INVALID | N/A |
 6 | -> | *INTEGER* | - | *STRING* | Removes the first N characters from the STRING. | 1 - "abcd" = "bcd" |
