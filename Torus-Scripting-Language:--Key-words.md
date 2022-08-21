@@ -5,8 +5,8 @@ TSL has global keywords and context dependent keywords. This is the list of keyw
 ## Global keywords
 
 - [RESOURCES](#resources)
-- DEFNAME
-- DIALOG
+- [DEFNAME](#defname)
+- [DIALOG](#dialog)
 - FUNCTION
 - BUTTONEVENTS
 - TYPEDEFS
@@ -55,6 +55,14 @@ These contexts share the keywords.
 - f_dialog_on_buttons
 
 # Keyword reference
+
+## DEFNAME
+
+This keyword is used to define a [Defname context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Defname). 
+
+## DIALOG
+
+This keyword is used to define a [Dialog context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Dialog). 
 
 ## RESOURCES
 
