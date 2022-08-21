@@ -7,11 +7,11 @@ TSL has global keywords and context dependent keywords. This is the list of keyw
 - [RESOURCES](#resources)
 - [DEFNAME](#defname)
 - [DIALOG](#dialog)
-- FUNCTION
-- BUTTONEVENTS
-- TYPEDEFS
-- BOOK
-- EOF
+- [FUNCTION](#function)
+- [BUTTONEVENTS](#buttonevents)
+- [TYPEDEFS](#typedefs)
+- [BOOK](#book)
+- [EOF](#eof)
 
 ## Book context keywords
 
@@ -56,6 +56,14 @@ These contexts share the keywords.
 
 # Keyword reference
 
+## BOOK
+
+This keyword is used to define a [Book context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Book). 
+
+## BUTTONEVENTS
+
+This keyword is used to define a [ButtonEvents context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-ButtonEvents). 
+
 ## DEFNAME
 
 This keyword is used to define a [Defname context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Defname). 
@@ -64,6 +72,18 @@ This keyword is used to define a [Defname context](https://github.com/roberpot/t
 
 This keyword is used to define a [Dialog context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Dialog). 
 
+## EOF
+
+This keyword is used to finish a module (with [EOF] tag).
+
+## FUNCTION
+
+This keyword is used to define a [Function context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Function). 
+
 ## RESOURCES
 
 This keyword is used to define a [Resources context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Resources). 
+
+## TYPEDEFS
+
+This keyword is used to define a [Typedefs context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Typedefs). 
