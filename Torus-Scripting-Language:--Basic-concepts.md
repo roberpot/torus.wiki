@@ -20,4 +20,14 @@ TSL source code is divided in modules. Each module is a single file, that is div
 - New contexts are coming...
 - EOF
 
-Each context has different rules (and reserved words, you can see this in ).
+Each context has different rules (and key words, you can see this in [Key words](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Key-words)).
+
+### Resources context
+
+This context is a list of modules Torus need to load and compile. You can divide your source code on different directories and each directory can has a Resources context including the modules of this directory.
+
+More info in [Resources context](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Context-Resources)
+
+### Defname context
+
+This context has a 
