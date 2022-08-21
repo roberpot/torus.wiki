@@ -22,7 +22,7 @@ TSL has global keywords and context dependent keywords. This is the list of keyw
 
 ## Dialog, Function and ButtonEvents context keywords
 
-This contexts share the keywords.
+These contexts share the keywords.
 
 - if
 - elseif
