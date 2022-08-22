@@ -4,9 +4,9 @@ Statements are fragments of the source code that are executed in sequence. The b
 
 TSL includes the following types of statements: 
 
-- expression statements;
-- compound statements;
-- iteration statements;
+- expression statements.
+- compound statements.
+- iteration statements.
 
 ## Expression statements
 
