@@ -10,7 +10,7 @@ Torus has a DSL (domain specific language) called Torus Scripting Language (TSL)
 - [Key words](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Key-words)
 - [Data Types](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Data-Types)
 - [Expressions](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Expressions)
-- [Declarations](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Declarations)
+- [Definitions](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Definitions)
 - [Statements](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Statements)
 - [Functions](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Functions)
 - TODO: Artifact declarations
