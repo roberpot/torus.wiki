@@ -12,7 +12,7 @@ Order of evaluation of arguments and subexpressions specify the order in which i
 
 ## Conversions
 
-A value of a specific type (see ...) can be casted to another type, but this not always success.
+A value of a specific type (see [Data Types](https://github.com/roberpot/torus/wiki/Torus-Scripting-Language:--Data-Types)) can be casted to another type, but this not always success.
 
 - f_int(STRING) tries to parse the STRING for an integer. Discards leading whitespaces and take as many characters as possible to form a valid base 10 integer. If can not parse an int, 0 is returned. Examples:
   - f_int("") = 0
