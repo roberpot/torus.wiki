@@ -117,9 +117,9 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 5 | -> | *VECTOR* | % | *INTEGER* | Returns the N last elements of the vector. | ["a", "b", "c"] % 2 = ["b", "c"] |
 5 | -> | *VECTOR* | % | *VECTOR* | INVALID | N/A |
 6 | -> | *STRING* | + | *STRING* | Append the second STRING to the first one. | "a" + "b" = "ab"
-6 | -> | *STRING* | + | *INTEGER* | Transform the INTEGER into a STRING and append it to the STRING. | "a" + 2 = "a2" |
+6 | -> | *STRING* | + | *INTEGER* | Transform the INTEGER into a STRING (base 10) and append it to the STRING. | "a" + 2 = "a2" |
 6 | -> | *STRING* | + | *VECTOR* | Prepend the STRING into the VECTOR. | "a" + [1, "b"] = ["a", 1, "b"] |
-6 | -> | *INTEGER* | + | *STRING* | Transform the INTEGER into a STRING and is prepended to the STRING. | 2 + "a" = "2a" |
+6 | -> | *INTEGER* | + | *STRING* | Transform the INTEGER into a STRING (base 10) and is prepended to the STRING. | 2 + "a" = "2a" |
 6 | -> | *INTEGER* | + | *INTEGER* | Normal INTEGER sum | 1 + 2 = 3 |
 6 | -> | *INTEGER* | + | *VECTOR* | Prepend the INTEGER to the VECTOR. | 1 + [2, "a"] = [1, 2, "a"] |
 6 | -> | *VECTOR* | + | *STRING* | Append the STRING to the VECTOR. | [1, "a"] + "b" = [1, "a", "b"] |
@@ -246,7 +246,7 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 12 | -> | *STRING* | \| | *INTEGER* | INVALID | N/A |
 12 | -> | *STRING* | \| | *VECTOR* | INVALID | N/A |
 12 | -> | *INTEGER* | \| | *STRING* | INVALID | N/A |
-12 | -> | *INTEGER* | \| | *INTEGER* | Bitwise OR between A and B. | 1 | 3 = 4 |
+12 | -> | *INTEGER* | \| | *INTEGER* | Bitwise OR between A and B. | 1 \| 3 = 4 |
 12 | -> | *INTEGER* | \| | *VECTOR* | INVALID | N/A |
 12 | -> | *VECTOR* | \| | *STRING* | INVALID | N/A |
 12 | -> | *VECTOR* | \| | *INTEGER* | INVALID | N/A |
@@ -260,15 +260,93 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 13 | -> | *VECTOR* | && | *STRING* | INVALID | N/A |
 13 | -> | *VECTOR* | && | *INTEGER* | INVALID | N/A |
 13 | -> | *VECTOR* | && | *VECTOR* | INVALID | N/A |
-
-Precedence | Associativity | Operand A | Operator | Operand B | Result | Example | 
---- | :---: | --- | :---: | --- | --- | --- |
- | -> | *STRING* |  | *STRING* | INVALID | N/A |
- | -> | *STRING* |  | *INTEGER* | INVALID | N/A |
- | -> | *STRING* |  | *VECTOR* | INVALID | N/A |
- | -> | *INTEGER* |  | *STRING* | INVALID | N/A |
- | -> | *INTEGER* |  | *INTEGER* | INVALID | N/A |
- | -> | *INTEGER* |  | *VECTOR* | INVALID | N/A |
- | -> | *VECTOR* |  | *STRING* | INVALID | N/A |
- | -> | *VECTOR* |  | *INTEGER* | INVALID | N/A |
- | -> | *VECTOR* |  | *VECTOR* | INVALID | N/A |
+14 | -> | *STRING* | \|\| | *STRING* | INVALID | N/A |
+14 | -> | *STRING* | \|\| | *INTEGER* | INVALID | N/A |
+14 | -> | *STRING* | \|\| | *VECTOR* | INVALID | N/A |
+14 | -> | *INTEGER* | \|\| | *STRING* | INVALID | N/A |
+14 | -> | *INTEGER* | \|\| | *INTEGER* | 1 if A or B are not equal to 0. | 2 || 0 = 1 |
+14 | -> | *INTEGER* | \|\| | *VECTOR* | INVALID | N/A |
+14 | -> | *VECTOR* | \|\| | *STRING* | INVALID | N/A |
+14 | -> | *VECTOR* | \|\| | *INTEGER* | INVALID | N/A |
+14 | -> | *VECTOR* | \|\| | *VECTOR* | INVALID | N/A |
+15 | N/A | *STRING* | = | *STRING* | Assigns B to A. | N/A |
+15 | N/A | *STRING* | = | *INTEGER* | Assigns B to A. | N/A |
+15 | N/A | *STRING* | = | *VECTOR* | Assigns B to A. | N/A |
+15 | N/A | *INTEGER* | = | *STRING* | Assigns B to A. | N/A |
+15 | N/A | *INTEGER* | = | *INTEGER* | Assigns B to A. | N/A |
+15 | N/A | *INTEGER* | = | *VECTOR* | Assigns B to A. | N/A |
+15 | N/A | *VECTOR* | = | *STRING* | Assigns B to A. | N/A |
+15 | N/A | *VECTOR* | = | *INTEGER* | Assigns B to A. | N/A |
+15 | N/A | *VECTOR* | = | *VECTOR* | Assigns B to A. | N/A |
+15 | N/A | *STRING* | += | *STRING* | Append the second STRING to the first one and stores it in A. | N/A |
+15 | N/A | *STRING* | += | *INTEGER* | Transform the INTEGER into a STRING (base 10) and append it to the STRING, storing it in A. | N/A |
+15 | N/A | *STRING* | += | *VECTOR* | Prepend the STRING into the VECTOR and stores it in A. | N/A |
+15 | N/A | *INTEGER* | += | *STRING* | Transform the INTEGER into a STRING (base 10) and is prepended to the STRING storing it in A. | N/A |
+15 | N/A | *INTEGER* | += | *INTEGER* | Normal INTEGER sum and stores it in A. | N/A |
+15 | N/A | *INTEGER* | += | *VECTOR* | Prepend the INTEGER to the VECTOR and stores it in A. | N/A |
+15 | N/A | *VECTOR* | += | *STRING* | Append the STRING to the VECTOR and stores it in A. | N/A |
+15 | N/A | *VECTOR* | += | *INTEGER* | Append the INTEGER to the VECTOR and stores it in A. | N/A |
+15 | N/A | *VECTOR* | += | *VECTOR* | Append the second VECTOR at the end of the first one and stores it in A. | N/A |
+15 | N/A | *STRING* | -= | *STRING* | Remove the second STRING appearances from the first one and stores it in A. | N/A |
+15 | N/A | *STRING* | -= | *INTEGER* | Removes the last N characters from the STRING and stores it in A. | N/A |
+15 | N/A | *STRING* | -= | *VECTOR* | Removes the appareances of the VECTOR items from the STRING and stores it in A. | N/A |
+15 | N/A | *INTEGER* | -= | *STRING* | Removes the first N characters from the STRING and stores it in A. | N/A |
+15 | N/A | *INTEGER* | -= | *INTEGER* | Normal INTEGER substraction and stores it in A. | N/A |
+15 | N/A | *INTEGER* | -= | *VECTOR* | Removes the first N entries of the VECTOR and stores it in A. | N/A |
+15 | N/A | *VECTOR* | -= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | -= | *INTEGER* | Removes the last N entries from the VECTOR and stores it in A. | N/A |
+15 | N/A | *VECTOR* | -= | *VECTOR* | Remove the entries of the second VECTOR from the first one and stores it in A. | N/A |
+15 | N/A | *STRING* | *= | *STRING* | INVALID | N/A |
+15 | N/A | *STRING* | *= | *INTEGER* | Repeats the string N times and stores it in A. | N/A |
+15 | N/A | *STRING* | *= | *VECTOR* | INVALID | N/A |
+15 | N/A | *INTEGER* | *= | *STRING* | Repeats the string N times and stores it in A. | N/A |
+15 | N/A | *INTEGER* | *= | *INTEGER* | Normal INTEGER multiplication and stores it in A. | N/A |
+15 | N/A | *INTEGER* | *= | *VECTOR* | Repeats the VECTOR N times and stores it in A. | N/A |
+15 | N/A | *VECTOR* | *= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | *= | *INTEGER* | Repeats the VECTOR N times and stores it in A. | N/A |
+15 | N/A | *VECTOR* | *= | *VECTOR* | INVALID | N/A |
+15 | N/A | *STRING* | /= | *STRING* | Split the string using the second one as separator and stores it in A. | N/A |
+15 | N/A | *STRING* | /= | *INTEGER* | Split the string into N segments and stores it in A. | N/A |
+15 | N/A | *STRING* | /= | *VECTOR* | INVALID | N/A |
+15 | N/A | *INTEGER* | /= | *STRING* | INVALID | N/A |
+15 | N/A | *INTEGER* | /= | *INTEGER* | Normal INTEGER division and stores it in A. | N/A |
+15 | N/A | *INTEGER* | /= | *VECTOR* | INVALID | N/A |
+15 | N/A | *VECTOR* | /= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | /= | *INTEGER* | INVALID | N/A |
+15 | N/A | *VECTOR* | /= | *VECTOR* | INVALID | N/A |
+15 | N/A | *STRING* | %= | *STRING* | INVALID | N/A |
+15 | N/A | *STRING* | %= | *INTEGER* | Returns the N last elements of the string and stores it in A. | N/A |
+15 | N/A | *STRING* | %= | *VECTOR* | INVALID | N/A |
+15 | N/A | *INTEGER* | %= | *STRING* | Returns the N first elements of the string and stores it in A. | N/A |
+15 | N/A | *INTEGER* | %= | *INTEGER* | Normal integer MODULUS and stores it in A. | N/A |
+15 | N/A | *INTEGER* | %= | *VECTOR* | Returns the N first elements of the vector and stores it in A. | N/A |
+15 | N/A | *VECTOR* | %= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | %= | *INTEGER* | Returns the N last elements of the vector and stores it in A. | N/A |
+15 | N/A | *VECTOR* | %= | *VECTOR* | INVALID | N/A |
+15 | N/A | *STRING* | &= | *STRING* | INVALID | N/A |
+15 | N/A | *STRING* | &= | *INTEGER* | INVALID | N/A |
+15 | N/A | *STRING* | &= | *VECTOR* | INVALID | N/A |
+15 | N/A | *INTEGER* | &= | *STRING* | INVALID | N/A |
+15 | N/A | *INTEGER* | &= | *INTEGER* | Bitwise AND between A and B and stores it in A. | N/A |
+15 | N/A | *INTEGER* | &= | *VECTOR* | INVALID | N/A |
+15 | N/A | *VECTOR* | &= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | &= | *INTEGER* | INVALID | N/A |
+15 | N/A | *VECTOR* | &= | *VECTOR* | INVALID | N/A |
+15 | N/A | *STRING* | ^= | *STRING* | INVALID | N/A |
+15 | N/A | *STRING* | ^= | *INTEGER* | INVALID | N/A |
+15 | N/A | *STRING* | ^= | *VECTOR* | INVALID | N/A |
+15 | N/A | *INTEGER* | ^= | *STRING* | INVALID | N/A |
+15 | N/A | *INTEGER* | ^= | *INTEGER* | Bitwise XOR between A and B and stores it in A. | N/A |
+15 | N/A | *INTEGER* | ^= | *VECTOR* | INVALID | N/A |
+15 | N/A | *VECTOR* | ^= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | ^= | *INTEGER* | INVALID | N/A |
+15 | N/A | *VECTOR* | ^= | *VECTOR* | INVALID | N/A |
+15 | N/A | *STRING* | \|= | *STRING* | INVALID | N/A |
+15 | N/A | *STRING* | \|= | *INTEGER* | INVALID | N/A |
+15 | N/A | *STRING* | \|= | *VECTOR* | INVALID | N/A |
+15 | N/A | *INTEGER* | \|= | *STRING* | INVALID | N/A |
+15 | N/A | *INTEGER* | \|= | *INTEGER* | Bitwise OR between A and B and stores it in A. | N/A |
+15 | N/A | *INTEGER* | \|= | *VECTOR* | INVALID | N/A |
+15 | N/A | *VECTOR* | \|= | *STRING* | INVALID | N/A |
+15 | N/A | *VECTOR* | \|= | *INTEGER* | INVALID | N/A |
+15 | N/A | *VECTOR* | \|= | *VECTOR* | INVALID | N/A |
