@@ -27,6 +27,14 @@ A value of a specific type (see [Data Types](https://github.com/roberpot/torus/w
 - [ STRING ] makes a vector with a single value (the STRING).
 - [ INTEGER ] makes a vector with a single value (the INTEGER).
 
+## Bool values
+
+Torus has not bool values. A value is considered true when:
+
+- If value is a STRING, will be considered true when string has length greater to 0.
+- If value is an INTEGER, will be considered true when value is not equal to 0.
+- If value is a VECTOR, will be considered true when string has size greater to 0.
+
 ## Operators
 
 Operator evaluation depends on the type of operands. INTEGER + INTEGER is not equal to STRING + INTEGER. See [Operator full reference](#operator-full-reference).
