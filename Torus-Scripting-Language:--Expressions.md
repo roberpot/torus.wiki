@@ -259,24 +259,24 @@ Pre. | Assoc. | Left Op. | Operator | Righ Op. | Result | Example |
 12 | -> | *VECTOR* | \| | *STRING* | INVALID | N/A |
 12 | -> | *VECTOR* | \| | *INTEGER* | INVALID | N/A |
 12 | -> | *VECTOR* | \| | *VECTOR* | INVALID | N/A |
-13 | -> | *STRING* | && | *STRING* | INVALID | N/A |
-13 | -> | *STRING* | && | *INTEGER* | INVALID | N/A |
-13 | -> | *STRING* | && | *VECTOR* | INVALID | N/A |
-13 | -> | *INTEGER* | && | *STRING* | INVALID | N/A |
+13 | -> | *STRING* | && | *STRING* | 1 if A and B have length greater than 0. | "hello" && "world" = 1 |
+13 | -> | *STRING* | && | *INTEGER* | 1 if A has length greater than 0 and B is not equal to 0. | "abc" && 24 = 1 |
+13 | -> | *STRING* | && | *VECTOR* | 1 if A has length greater than 0 and B has size greater than 0. | "abc" && [1, 2, 3] = 1 |
+13 | -> | *INTEGER* | && | *STRING* | 1 if A is not equal to 0 and B has length greater than 0. | 24 && "abc" = 1 |
 13 | -> | *INTEGER* | && | *INTEGER* | 1 if A and B are not equal to 0. | 2 && 3 = 1 |
-13 | -> | *INTEGER* | && | *VECTOR* | INVALID | N/A |
-13 | -> | *VECTOR* | && | *STRING* | INVALID | N/A |
-13 | -> | *VECTOR* | && | *INTEGER* | INVALID | N/A |
-13 | -> | *VECTOR* | && | *VECTOR* | INVALID | N/A |
-14 | -> | *STRING* | \|\| | *STRING* | INVALID | N/A |
-14 | -> | *STRING* | \|\| | *INTEGER* | INVALID | N/A |
-14 | -> | *STRING* | \|\| | *VECTOR* | INVALID | N/A |
-14 | -> | *INTEGER* | \|\| | *STRING* | INVALID | N/A |
-14 | -> | *INTEGER* | \|\| | *INTEGER* | 1 if A or B are not equal to 0. | 2 || 0 = 1 |
-14 | -> | *INTEGER* | \|\| | *VECTOR* | INVALID | N/A |
-14 | -> | *VECTOR* | \|\| | *STRING* | INVALID | N/A |
-14 | -> | *VECTOR* | \|\| | *INTEGER* | INVALID | N/A |
-14 | -> | *VECTOR* | \|\| | *VECTOR* | INVALID | N/A |
+13 | -> | *INTEGER* | && | *VECTOR* | 1 if A is not equal to 0 and B has size greater than 0. | 24 && [1, 2, 3] = 1 |
+13 | -> | *VECTOR* | && | *STRING* | 1 if A has size is greater than 0 and B has length greater than 0. | [1, 2, 3] && "abc" = 1 |
+13 | -> | *VECTOR* | && | *INTEGER* | 1 if A has size is greater than 0 and B is not equal to 0 | [1, 2, 3] && 24 = 1 |
+13 | -> | *VECTOR* | && | *VECTOR* | 1 if A and B have size greater than 0. | [1, 2, 3] && [1, 2, 3] = 1 |
+14 | -> | *STRING* | \|\| | *STRING* | 1 if A or B have length greater than 0. | "hello" \|\| "" = 1 |
+14 | -> | *STRING* | \|\| | *INTEGER* | 1 if A has length greater than 0 or B is not equal to 0. | "abc" \|\| 0 = 1 |
+14 | -> | *STRING* | \|\| | *VECTOR* | 1 if A has length greater than 0 and B has size greater than 0. | "abc" \|\| [] = 1 |
+14 | -> | *INTEGER* | \|\| | *STRING* | 1 if A is not equal to 0 or B has length greater than 0. | 24 \|\| "" = 1 |
+14 | -> | *INTEGER* | \|\| | *INTEGER* | 1 if A or B are not equal to 0. | 2 \|\| 0 = 1 |
+14 | -> | *INTEGER* | \|\| | *VECTOR* |  1 if A is not equal to 0 or B has size greater than 0. | 24 \|\| [] = 1 |
+14 | -> | *VECTOR* | \|\| | *STRING* | 1 if A has size is greater than 0 or B has length greater than 0. | [1, 2, 3] \|\| "" = 1 |
+14 | -> | *VECTOR* | \|\| | *INTEGER* | 1 if A has size is greater than 0 or B is not equal to 0 | [1, 2, 3] \|\| 0 = 1 |
+14 | -> | *VECTOR* | \|\| | *VECTOR* | 1 if A or B have size greater than 0. | [1, 2, 3] \|\| [] = 1 |
 15 | N/A | *STRING* | = | *STRING* | Assigns B to A. | N/A |
 15 | N/A | *STRING* | = | *INTEGER* | Assigns B to A. | N/A |
 15 | N/A | *STRING* | = | *VECTOR* | Assigns B to A. | N/A |
